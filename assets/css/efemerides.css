@@ -41,9 +41,76 @@
 .ef-titulares li { padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.45; }
 .ef-titulares + p { margin-top: 28px; }
 .ef-mes { margin-top: 36px; font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
-.ef-archivo li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
-.ef-archivo a { font-weight: 600; color: var(--accent-text); }
-.ef-archivo span { font-size: .9375rem; color: var(--ink-2); }
+/* Archivo: tarjetas con la imagen de cada edición */
+.ef-archivo { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; }
+.ef-ed { display: grid; gap: 4px; height: 100%; padding: 12px 12px 16px; border-radius: 20px; background: var(--surface); color: var(--fg); text-decoration: none;
+  box-shadow: 0 1px 2px rgba(11,20,48,.05), 0 10px 30px -20px rgba(11,20,48,.3); transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.ef-ed:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(11,20,48,.06), 0 18px 36px -18px rgba(11,20,48,.35); }
+.ef-ed img, .ef-ed-sin { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 8px; background: var(--pale); }
+.ef-ed b { font-weight: 700; color: var(--accent-text); font-size: .9375rem; }
+.ef-ed span { font-size: .875rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 .ef-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .ef-nav a { color: var(--accent-text); font-weight: 600; }
+
+/* ---------- Renovación nov-2026: compartir, la Red y la portada ---------- */
+.ef-kicker { font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 10px; }
+.ef-kicker-claro { color: var(--cotton); }
+
+.ef-compartir { display: flex; flex-wrap: wrap; gap: 8px; }
+.ef-sh { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--fg); font: 600 .875rem/1 var(--text); text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line); transition: background-color .2s var(--ease-out), transform .16s var(--ease-out); }
+.ef-sh:hover { background: var(--pale); }
+.ef-sh:active { transform: scale(.97); }
+.ef-sh svg { width: 18px; height: 18px; flex: none; }
+.ef-sh-wa { color: var(--wa); }
+.ef-sh.is-hecho { background: var(--pale); color: var(--accent-text); }
+.ef-sh[hidden] { display: none; }
+.ef-compartir-hero { margin-top: 28px; }
+.ef-compartir-hero .ef-sh { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); }
+.ef-compartir-hero .ef-sh:hover { background: rgba(255,255,255,.22); }
+.ef-compartir-hero .ef-sh-wa { background: #25D366; color: #06331A; box-shadow: none; }
+.ef-compartir-hero .ef-sh-wa:hover { background: #3BE07A; }
+
+.ef-nota-wa { display: inline-flex; margin-left: auto; padding: 6px; border-radius: 999px; color: var(--wa); }
+.ef-nota-wa:hover { background: var(--pale); }
+.ef-nota-wa svg { width: 18px; height: 18px; }
+.ef-nota:target { background: var(--pale); border-radius: 14px; padding-left: 14px; padding-right: 14px; }
+
+.ef-imagen-hoy { position: relative; }
+.ef-imagen-hoy figcaption { margin-top: 12px; text-align: center; font-size: .875rem; color: var(--cotton); }
+.ef-imagen a { display: block; transition: transform .35s var(--ease-out); }
+.ef-imagen a:hover { transform: translateY(-4px) rotate(-.6deg); }
+
+/* Hoy en 30 segundos */
+.ef-encabezado { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.ef-tarjetas { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.ef-tarjeta { background: var(--surface); border-radius: 22px; padding: 24px; box-shadow: 0 1px 2px rgba(11,20,48,.05), 0 10px 30px -18px rgba(11,20,48,.25); }
+.ef-tarjeta h3 { margin-top: 12px; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+.ef-tarjeta h3 a { color: var(--fg); text-decoration: none; }
+.ef-tarjeta h3 a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.ef-tarjeta p { margin-top: 8px; color: var(--ink-2); }
+.ef-tarjeta-dia { grid-column: 1 / -1; background: linear-gradient(135deg, #1C46DC, #0E2A9A); color: #fff; }
+.ef-tarjeta-dia h3 { font-size: clamp(1.375rem, 2.6vw, 1.875rem); }
+.ef-tarjeta-dia h3 a, .ef-tarjeta-dia .ef-meta { color: #fff; }
+.ef-tarjeta-dia .ef-tag { background: rgba(255,255,255,.18); color: #fff; }
+.ef-que .ef-kicker { margin: 0; }
+.ef-mas { margin-top: 28px; }
+
+/* La Red CUMPLIFIX */
+.ef-red { background: var(--pale); }
+.ef-red-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .ef-red-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.ef-beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ef-beneficios li { display: grid; gap: 4px; padding: 18px 20px 18px 52px; border-radius: 18px; background: var(--surface); position: relative; }
+.ef-beneficios li::before { content: ""; position: absolute; left: 20px; top: 21px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--royal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.ef-beneficios b { font-weight: 700; }
+.ef-beneficios span { color: var(--ink-2); font-size: .9375rem; }
+.ef-beneficios a { color: var(--accent-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-ed, .ef-imagen a, .ef-sh { transition: none; }
+  .ef-ed:hover, .ef-imagen a:hover { transform: none; }
+}

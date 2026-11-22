@@ -32,7 +32,14 @@ SECCIONES = [("radar", "Radar del cumplimiento", "Sistema financiero y regulaci�
 INDICADORES = [("dolar", "Dólar", "$"), ("udis", "UDIS", ""), ("tiie28", "TIIE 28 días", ""),
                ("tiie91", "TIIE 91 días", ""), ("tiie182", "TIIE 182 días", ""), ("fondeo", "TIIE de fondeo", "")]
 FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLScCgcjU_SuPwckUzqtYeDw71TXQvBY4b-7y8-2gVvBJ-ZXTwQ/viewform"
-VERSION_CSS = "20261016a"
+# «¿Cómo conociste a la Red?» (entry.552876612) llega marcado, para medir cuántos se suman desde aquí
+SUMATE = FORMULARIO + "?usp=pp_url&entry.552876612=" + urllib.parse.quote("Efemérides del Cumplimiento")
+LINKEDIN = "https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimiento-7399972818269982720/"
+WHATSAPP = "https://wa.me/525571462367?text=" + urllib.parse.quote("Hola, quiero recibir las Efemérides del Cumplimiento.")
+# Liga del canal de WhatsApp (https://whatsapp.com/channel/…); vacía, el botón del canal no aparece
+CANAL_WHATSAPP = os.environ.get("EFEMERIDES_CANAL_WA", "")
+VERSION_CSS = "20261122a"
+VERSION_JS = "20261122a"
 
 e = lambda t: html.escape(str(t or ""), quote=True)  # noqa: E731
 
@@ -129,6 +136,7 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261016c">
   <link rel="stylesheet" href="/assets/css/efemerides.css?v={VERSION_CSS}">
+  <script src="/assets/js/efemerides.js?v={VERSION_JS}" defer></script>
 </head>
 <body class="svc-page ef-page">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -153,10 +161,11 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
     <section class="contact sp-cta" aria-labelledby="ef-cta">
       <div class="sp-wrap sp-narrow">
         <h2 id="ef-cta" class="contact-title">Recibe las Efemérides cada mañana</h2>
-        <p class="contact-sub">Gratis, en tu WhatsApp o tu correo: lo más importante del sistema financiero, los vencimientos ante la CONDUSEF y la lectura de nuestro equipo.</p>
+        <p class="contact-sub">Únete gratis a la Red CUMPLIFIX: lo más importante del sistema financiero, los vencimientos ante la CONDUSEF y la lectura de nuestro equipo, en tu WhatsApp o tu correo.</p>
         <div class="sp-ctas">
-          <a class="btn btn-light" href="{e(FORMULARIO)}" target="_blank" rel="noopener">Quiero recibirlas</a>
-          <a class="btn btn-ghost-dark" href="https://wa.me/525571462367?text=Hola%2C%20quiero%20recibir%20las%20Efem%C3%A9rides%20del%20Cumplimiento." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a class="btn btn-light" href="{e(SUMATE)}" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX</a>
+          <a class="btn btn-ghost-dark" href="{e(CANAL_WHATSAPP or WHATSAPP)}" target="_blank" rel="noopener">{"Sigue el canal de WhatsApp" if CANAL_WHATSAPP else "Escríbenos por WhatsApp"}</a>
+          <a class="btn btn-ghost-dark" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Suscríbete en LinkedIn</a>
         </div>
       </div>
     </section>
@@ -187,15 +196,72 @@ def organizacion():
             "logo": {"@type": "ImageObject", "url": f"{SITIO}/assets/img/logo-1000.png"}}
 
 
+# ---------------------------------------------------------------- compartir y la Red
+
+ICONOS = {
+    "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>',
+    "in": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></svg>',
+    "liga": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    "compartir": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    "bajar": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+}
+
+
+def wa_liga(texto):
+    return "https://wa.me/?text=" + urllib.parse.quote(texto)
+
+
+def compartir(url, texto, clase="", imagen=""):
+    """WhatsApp, LinkedIn y copiar liga; en el celular, el menú de compartir del teléfono (efemerides.js)."""
+    li = "https://www.linkedin.com/sharing/share-offsite/?url=" + urllib.parse.quote(url)
+    bajar_img = (f'<a class="ef-sh" href="{e(imagen)}" download>{ICONOS["bajar"]}<span>Descargar imagen</span></a>'
+                 if imagen else "")
+    return f"""<div class="ef-compartir {clase}" role="group" aria-label="Compartir">
+          <a class="ef-sh ef-sh-wa" href="{e(wa_liga(texto + chr(10) + url))}" target="_blank" rel="noopener">{ICONOS["wa"]}<span>WhatsApp</span></a>
+          <a class="ef-sh" href="{e(li)}" target="_blank" rel="noopener">{ICONOS["in"]}<span>LinkedIn</span></a>
+          <button class="ef-sh" type="button" data-copiar="{e(url)}">{ICONOS["liga"]}<span>Copiar liga</span></button>
+          <button class="ef-sh" type="button" data-compartir="{e(url)}" data-titulo="{e(texto)}" hidden>{ICONOS["compartir"]}<span>Compartir</span></button>
+          {bajar_img}
+        </div>"""
+
+
+def banda_red(titulo="¿Te compartieron las Efemérides?"):
+    canal = (f'<a class="btn btn-ghost" href="{e(CANAL_WHATSAPP)}" target="_blank" rel="noopener">Sigue el canal de WhatsApp</a>'
+             if CANAL_WHATSAPP else "")
+    return f"""    <section class="sp-sec ef-sec ef-red" aria-labelledby="ef-red">
+      <div class="sp-wrap ef-red-grid">
+        <div>
+          <p class="ef-kicker">Red CUMPLIFIX · Gratis</p>
+          <h2 id="ef-red" class="sp-h2">{e(titulo)}</h2>
+          <p class="sp-lead">Súmate a la red de oficiales y encargados de cumplimiento que cada día leen lo que pasa en el sistema financiero mexicano antes que nadie.</p>
+          <div class="sp-ctas">
+            <a class="btn" href="{e(SUMATE)}" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX</a>
+            {canal}
+            <a class="btn btn-ghost" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Suscríbete en LinkedIn</a>
+          </div>
+        </div>
+        <ul class="ef-beneficios">
+          <li><b>Las Efemérides, cada mañana</b><span>Noticias del sector, vencimientos ante la CONDUSEF e indicadores, en tu WhatsApp o tu correo.</span></li>
+          <li><b>Alertas regulatorias</b><span>Suplantaciones de identidad, cambios a disposiciones y lo que la autoridad acaba de publicar.</span></li>
+          <li><b>Jueves CUMPLIFIX</b><span>Sesiones para oficiales y encargados de cumplimiento con nuestro equipo.</span></li>
+          <li><b>Herramientas</b><span>Tu calendario de vencimientos en <a href="https://agenda.cumplifix.com/">agenda.cumplifix.com</a>.</span></li>
+        </ul>
+      </div>
+    </section>"""
+
+
 # ---------------------------------------------------------------- piezas de una edición
 
-def nota_html(n):
+def nota_html(n, i=0, pagina_url=""):
     url = liga(n.get("url"))
     titulo = f'<a href="{e(url)}" target="_blank" rel="noopener nofollow">{e(n.get("titulo"))}</a>' if url else e(n.get("titulo"))
     lectura = f'<p class="ef-lectura"><b>Lectura CUMPLIFIX, S.C.:</b> {e(n["lectura"])}</p>' if n.get("lectura") else ""
     etiqueta = f'<span class="ef-tag">{e(n.get("etiqueta"))}</span>' if n.get("etiqueta") else ""
-    return f"""<li class="ef-nota">
-            <div class="ef-meta">{etiqueta}<span>{e(n.get("medio"))}</span></div>
+    # Se comparte la nota con la liga de la edición: quien la recibe llega a las Efemérides
+    wa = (f'<a class="ef-nota-wa" href="{e(wa_liga(n.get("titulo", "") + chr(10) + "Vía Efemérides del Cumplimiento: " + pagina_url + "#nota-" + str(i)))}"'
+          f' target="_blank" rel="noopener" aria-label="Compartir esta nota por WhatsApp">{ICONOS["wa"]}</a>') if pagina_url else ""
+    return f"""<li class="ef-nota" id="nota-{i}">
+            <div class="ef-meta">{etiqueta}<span>{e(n.get("medio"))}</span>{wa}</div>
             <h3>{titulo}</h3>{lectura}
           </li>"""
 
@@ -227,6 +293,7 @@ def edicion_html(ed, anterior, siguiente):
           <nav class="sp-crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/efemerides/">Efemérides</a> <span aria-hidden="true">/</span> <span aria-current="page">{e(fecha_larga(f))}</span></nav>
           <h1 id="ef-title" class="sp-title">Efemérides del Cumplimiento <span>{e(fecha_larga(f, True))}</span></h1>
           <p class="sp-sub">Lo más importante del sistema financiero mexicano, los vencimientos ante la CONDUSEF y la lectura del equipo de CUMPLIFIX, S.C.</p>
+          {compartir(f"{SITIO}/efemerides/{f}/", f"Efemérides del Cumplimiento · {fecha_larga(f)}", "ef-compartir-hero", img)}
         </div>
         {f'<figure class="ef-imagen"><img src="{e(img)}" alt="Imagen de las Efemérides del Cumplimiento del {e(fecha_larga(f))}" width="{medidas(f)[0]}" height="{medidas(f)[1]}"></figure>' if img else ""}
       </div>
@@ -266,16 +333,17 @@ def edicion_html(ed, anterior, siguiente):
       </div>
     </section>""")
 
-    resto = [n for n in ed.get("notas", []) if not n.get("nota_del_dia")]
+    pagina_url = f"{SITIO}/efemerides/{f}/"
+    resto = [(i, n) for i, n in enumerate(ed.get("notas", [])) if not n.get("nota_del_dia")]
     for clave, nombre, sub in SECCIONES:
-        notas = [n for n in resto if n.get("seccion") == clave]
+        notas = [(i, n) for i, n in resto if n.get("seccion") == clave]
         if not notas:
             continue
         partes.append(f"""    <section class="sp-sec ef-sec" aria-labelledby="ef-{clave}">
       <div class="sp-wrap sp-narrow">
         <h2 id="ef-{clave}" class="sp-h2">{e(nombre)}</h2>{f'<p class="sp-lead">{e(sub)}</p>' if sub else ""}
         <ul class="ef-notas">
-          {"".join(nota_html(n) for n in notas)}
+          {"".join(nota_html(n, i, pagina_url) for i, n in notas)}
         </ul>
       </div>
     </section>""")
@@ -305,6 +373,7 @@ def edicion_html(ed, anterior, siguiente):
       </div>
     </section>""")
 
+    partes.append(banda_red())
     nav = []
     if anterior:
         nav.append(f'<a href="/efemerides/{anterior}/">← {e(fecha_larga(anterior))}</a>')
@@ -334,51 +403,93 @@ def edicion_html(ed, anterior, siguiente):
     return pagina(titulo, descripcion, canonica, og, "\n".join(partes), ld)
 
 
+def miniatura(f):
+    return f"/assets/img/efemerides/{f}.jpg" if os.path.exists(os.path.join(RAIZ, f"assets/img/efemerides/{f}.jpg")) else ""
+
+
 def indice_html(ediciones):
-    ultima = ediciones[0]
-    f = ultima["fecha"]
-    img = f"/assets/img/efemerides/{f}.jpg" if os.path.exists(os.path.join(RAIZ, f"assets/img/efemerides/{f}.jpg")) else ""
-    titulares = "".join(f'<li><span class="ef-tag">{e(n.get("etiqueta"))}</span> {e(n.get("titulo"))}</li>'
-                        for n in ultima.get("notas", [])[:6])
-    meses = {}
-    for ed in ediciones:
-        meses.setdefault(ed["fecha"][:7], []).append(ed)
-    archivo = []
-    for clave, lista in meses.items():
-        a, m = clave.split("-")
-        items = "".join(f'<li><a href="/efemerides/{x["fecha"]}/">{e(fecha_larga(x["fecha"], True))}</a>'
-                        f'<span>{e((x.get("notas") or [{}])[0].get("titulo", ""))}</span></li>' for x in lista)
-        archivo.append(f'<h3 class="ef-mes">{MESES[int(m) - 1].capitalize()} {a}</h3><ul class="ef-archivo">{items}</ul>')
-    cuerpo = f"""    <section class="sp-hero ef-hero" aria-labelledby="ef-title">
+    """Portada: la edición de hoy en 30 segundos, la Red y el archivo. Sin ediciones, presenta el boletín."""
+    ultima = ediciones[0] if ediciones else None
+    f = ultima["fecha"] if ultima else ""
+    img = miniatura(f) if ultima else ""
+    ctas = f"""<div class="sp-ctas">
+            <a class="btn btn-light" href="{e(SUMATE)}" target="_blank" rel="noopener">Recíbelas gratis</a>
+            {f'<a class="btn btn-ghost-dark" href="/efemerides/{f}/">Leer la edición de hoy</a>' if ultima else
+             f'<a class="btn btn-ghost-dark" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Síguelas en LinkedIn</a>'}
+          </div>"""
+    figura = (f'<figure class="ef-imagen ef-imagen-hoy"><a href="/efemerides/{f}/"><img src="{e(img)}" alt="Imagen de las Efemérides del {e(fecha_larga(f))}" width="{medidas(f)[0]}" height="{medidas(f)[1]}"></a>'
+              f'<figcaption>{e(fecha_larga(f, True))}</figcaption></figure>') if img else ""
+    partes = [f"""    <section class="sp-hero ef-hero" aria-labelledby="ef-title">
       <div class="sp-wrap ef-hero-grid">
         <div>
           <nav class="sp-crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">Efemérides</span></nav>
+          <p class="ef-kicker ef-kicker-claro">Boletín diario · Gratis</p>
           <h1 id="ef-title" class="sp-title">Efemérides del Cumplimiento <span>El sistema financiero mexicano, cada mañana.</span></h1>
           <p class="sp-sub">Noticias de la CONDUSEF, la CNBV, el Banco de México y el sector; vencimientos regulatorios e indicadores del día, con la lectura del equipo de CUMPLIFIX, S.C.</p>
+          {ctas}
         </div>
-        {f'<figure class="ef-imagen"><a href="/efemerides/{f}/"><img src="{e(img)}" alt="Imagen de las Efemérides del {e(fecha_larga(f))}" width="{medidas(f)[0]}" height="{medidas(f)[1]}"></a></figure>' if img else ""}
+        {figura}
       </div>
-    </section>
-    <section class="sp-sec ef-sec" aria-labelledby="ef-hoy">
-      <div class="sp-wrap sp-narrow">
-        <h2 id="ef-hoy" class="sp-h2">Edición más reciente</h2>
-        <p class="sp-lead">{e(fecha_larga(f, True))}</p>
-        <ul class="ef-titulares">{titulares}</ul>
-        <p><a class="btn" href="/efemerides/{f}/">Leer la edición completa</a></p>
+    </section>"""]
+    if ultima:
+        tarjetas = []
+        for i, n in enumerate(ultima.get("notas", [])[:6]):
+            url = liga(n.get("url"))
+            tit = f'<a href="{e(url)}" target="_blank" rel="noopener nofollow">{e(n.get("titulo"))}</a>' if url else e(n.get("titulo"))
+            tarjetas.append(f"""<li class="ef-tarjeta{" ef-tarjeta-dia" if n.get("nota_del_dia") else ""}">
+            <div class="ef-meta">{f'<span class="ef-tag">{e(n.get("etiqueta"))}</span>' if n.get("etiqueta") else ""}<span>{e(n.get("medio"))}</span></div>
+            <h3>{tit}</h3></li>""")
+        partes.append(f"""    <section class="sp-sec ef-sec" aria-labelledby="ef-hoy">
+      <div class="sp-wrap">
+        <div class="ef-encabezado">
+          <div><p class="ef-kicker">{e(fecha_larga(f, True))}</p><h2 id="ef-hoy" class="sp-h2">Hoy en 30 segundos</h2></div>
+          {compartir(f"{SITIO}/efemerides/{f}/", f"Efemérides del Cumplimiento · {fecha_larga(f)}")}
+        </div>
+        <ul class="ef-tarjetas">{"".join(tarjetas)}</ul>
+        <p class="ef-mas"><a class="btn" href="/efemerides/{f}/">Leer la edición completa</a></p>
       </div>
-    </section>
-    <section class="sp-sec sp-alt ef-sec" aria-labelledby="ef-archivo">
-      <div class="sp-wrap sp-narrow">
+    </section>""")
+    else:
+        partes.append("""    <section class="sp-sec ef-sec" aria-labelledby="ef-que">
+      <div class="sp-wrap">
+        <h2 id="ef-que" class="sp-h2">Qué trae cada edición</h2>
+        <ul class="ef-tarjetas ef-que">
+          <li class="ef-tarjeta"><p class="ef-kicker">Radar</p><h3>Lo que importa del sistema financiero</h3><p>CONDUSEF, CNBV, Banco de México, UIF y el sector, sin ruido.</p></li>
+          <li class="ef-tarjeta"><p class="ef-kicker">Agenda</p><h3>Tus vencimientos ante la CONDUSEF</h3><p>Lo que vence esta semana según la Disposición en Materia de Registros.</p></li>
+          <li class="ef-tarjeta"><p class="ef-kicker">Indicadores</p><h3>Dólar, UDIS y TIIE del día</h3><p>Los números que tu área necesita, en una sola mirada.</p></li>
+          <li class="ef-tarjeta"><p class="ef-kicker">Lectura CUMPLIFIX</p><h3>Qué significa para tu institución</h3><p>La opinión de nuestro equipo sobre la nota del día.</p></li>
+        </ul>
+        <p class="sp-note">Las ediciones publicadas aparecerán aquí. Mientras tanto, súmate a la Red para recibirlas en tu WhatsApp o tu correo.</p>
+      </div>
+    </section>""")
+    partes.append(banda_red("Únete a la Red CUMPLIFIX"))
+    if len(ediciones) > 1:
+        meses = {}
+        for ed in ediciones[1:]:
+            meses.setdefault(ed["fecha"][:7], []).append(ed)
+        archivo = []
+        for clave, lista in meses.items():
+            a, m = clave.split("-")
+            items = []
+            for x in lista:
+                mini = miniatura(x["fecha"])
+                primera = (x.get("notas") or [{}])[0].get("titulo", "")
+                items.append(f"""<li><a class="ef-ed" href="/efemerides/{x["fecha"]}/">
+              {f'<img src="{e(mini)}" alt="" width="{medidas(x["fecha"])[0]}" height="{medidas(x["fecha"])[1]}" loading="lazy">' if mini else '<span class="ef-ed-sin" aria-hidden="true"></span>'}
+              <b>{e(fecha_larga(x["fecha"], True))}</b><span>{e(primera)}</span></a></li>""")
+            archivo.append(f'<h3 class="ef-mes">{MESES[int(m) - 1].capitalize()} {a}</h3><ul class="ef-archivo">{"".join(items)}</ul>')
+        partes.append(f"""    <section class="sp-sec sp-alt ef-sec" aria-labelledby="ef-archivo">
+      <div class="sp-wrap">
         <h2 id="ef-archivo" class="sp-h2">Ediciones anteriores</h2>
         {"".join(archivo)}
       </div>
-    </section>"""
+    </section>""")
     canonica = f"{SITIO}/efemerides/"
     og = f"{SITIO}{img}" if img else f"{SITIO}/assets/img/og-cumplifix.jpg"
     descripcion = "Boletín diario de CUMPLIFIX, S.C.: noticias del sistema financiero mexicano, vencimientos ante la CONDUSEF, indicadores y la lectura de nuestro equipo."
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Efemérides del Cumplimiento",
           "description": descripcion, "url": canonica, "inLanguage": "es-MX", "publisher": organizacion()}
-    return pagina("Efemérides del Cumplimiento · CUMPLIFIX, S.C.", descripcion, canonica, og, cuerpo, ld)
+    return pagina("Efemérides del Cumplimiento · CUMPLIFIX, S.C.", descripcion, canonica, og, "\n".join(partes), ld)
 
 
 # ---------------------------------------------------------------- imágenes y sitemap
@@ -413,7 +524,8 @@ def actualizar_sitemap(ediciones):
     ruta = os.path.join(RAIZ, "sitemap.xml")
     with open(ruta, encoding="utf-8") as f:
         texto = f.read()
-    bloque = "  <!-- efemerides -->\n" + f"  <url><loc>{SITIO}/efemerides/</loc><lastmod>{ediciones[0]['fecha'][:10]}</lastmod></url>\n" + "".join(
+    portada = f"<lastmod>{ediciones[0]['fecha'][:10]}</lastmod>" if ediciones else ""
+    bloque = "  <!-- efemerides -->\n" + f"  <url><loc>{SITIO}/efemerides/</loc>{portada}</url>\n" + "".join(
         f"  <url><loc>{SITIO}/efemerides/{ed['fecha']}/</loc><lastmod>{ed['fecha'][:10]}</lastmod></url>\n" for ed in ediciones
     ) + "  <!-- /efemerides -->\n"
     if "<!-- efemerides -->" in texto:
@@ -433,10 +545,7 @@ def main():
         x["fecha"] = str(x.get("clave") or x.get("fecha", ""))
     ediciones = sorted((x for x in datos.get("ediciones", []) if FECHA_RE.match(x["fecha"])),
                        key=lambda x: x["fecha"], reverse=True)
-    if not ediciones:
-        print("No hay ediciones publicadas; no se cambia nada.")
-        return 0
-    cambios = 0
+    cambios = 0  # sin ediciones publicadas, la portada presenta el boletín (antes la página daba 404)
     for ed in ediciones:
         cambios += guardar_imagen(ed)
     fechas = [x["fecha"] for x in ediciones]
