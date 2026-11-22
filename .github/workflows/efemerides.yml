@@ -40,7 +40,10 @@ jobs:
           fi
           git config user.name "cumplifix-contenido"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A efemerides assets/img/efemerides sitemap.xml
+          # Solo las carpetas que existan: sin ediciones aún no hay imágenes y git add fallaría
+          for ruta in efemerides assets/img/efemerides sitemap.xml; do
+            if [ -e "$ruta" ]; then git add -A -- "$ruta"; fi
+          done
           git commit -m "Efemérides del Cumplimiento actualizadas desde el portal"
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "La publicación se hará con el siguiente build de Pages."
