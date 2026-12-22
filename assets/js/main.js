@@ -494,7 +494,6 @@ setInterval(() => proximoCheck.forEach((fn) => fn()), 60000);
 (function academia() {
   const list = document.querySelector("[data-courses]");
   if (!list) return;
-  const vacio = `<li class="course course-empty">Pronto publicaremos nuevas fechas. <a href="${waLink("Hola, quiero saber de los próximos cursos de la Academia CUMPLIFIX, S.C.")}" target="_blank" rel="noopener">Avísame por WhatsApp</a>.</li>`;
   getJSON("data/academia.json").then(({ cursos = [] }) => {
     const items = cursos.filter((c) => c.publicar !== false && !c.pendiente && /^\d{4}-\d{2}-\d{2}$/.test(c.fecha)).map((c) => {
       const h = primeraHora(c.horario);
@@ -502,7 +501,9 @@ setInterval(() => proximoCheck.forEach((fn) => fn()), 60000);
     }).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const pintar = () => {
       const prox = items.filter((c) => vigente(c.hasta));
-      if (!prox.length) { list.innerHTML = vacio; return; }
+      // Sin cursos en la hoja: la lista no se muestra (arriba está la Temporada 2)
+      list.hidden = !prox.length;
+      if (!prox.length) { list.innerHTML = ""; return; }
       list.innerHTML = prox.map((c) => {
         const href = safeUrl(c.inscripcion) || waLink(`Hola, quiero inscribirme al curso: ${c.titulo} (${c.fecha}).`);
         return `<li class="course">
@@ -516,16 +517,22 @@ setInterval(() => proximoCheck.forEach((fn) => fn()), 60000);
     pintar();
     let n = items.filter((c) => vigente(c.hasta)).length;
     proximoCheck.push(() => { const m = items.filter((c) => vigente(c.hasta)).length; if (m !== n) { n = m; pintar(); } });
-  }).catch(() => { list.innerHTML = `<li class="course course-empty">Consulta los próximos cursos por <a href="${waLink("Hola, quiero saber de los próximos cursos de la Academia CUMPLIFIX, S.C.")}" target="_blank" rel="noopener">WhatsApp</a>.</li>`; });
+  }).catch(() => { list.hidden = false; list.innerHTML = `<li class="course course-empty">Consulta los próximos cursos por <a href="${waLink("Hola, quiero saber de los próximos cursos de la Academia CUMPLIFIX, S.C.")}" target="_blank" rel="noopener">WhatsApp</a>.</li>`; });
 })();
 
 (function noticias() {
   const list = document.querySelector("[data-news]");
   if (!list) return;
+  const DIAS_NOTICIA = 45; // sin «visible hasta», la nota se oculta sola después de estos días
+  const ocultar = () => {
+    list.closest("section").hidden = true;
+    const ref = document.querySelector("[data-news-ref]");
+    if (ref) ref.hidden = true;
+  };
   getJSON("data/noticias.json").then(({ notas = [] }) => {
-    const top = notas.filter((n) => n.publicar !== false && !n.pendiente && /^\d{4}-\d{2}-\d{2}$/.test(n.fecha || "") && (!parseHasta(n.visibleHasta) || vigente(parseHasta(n.visibleHasta))))
+    const top = notas.filter((n) => n.publicar !== false && !n.pendiente && /^\d{4}-\d{2}-\d{2}$/.test(n.fecha || "") && vigente(parseHasta(n.visibleHasta) || new Date(mx(n.fecha).getTime() + DIAS_NOTICIA * 86400000)))
       .sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 6);
-    if (!top.length) { list.closest("section").hidden = true; return; }
+    if (!top.length) { ocultar(); return; }
     list.innerHTML = top.map((n, i) => `<li class="news-item${i >= 3 ? " is-extra" : ""}">
       <p class="news-meta">${fmtFecha(n.fecha, { day: "numeric", month: "short", year: "numeric" })} · ${pend(n.fuente)}</p>
       <h3>${pend(n.titulo)}</h3>
@@ -534,24 +541,29 @@ setInterval(() => proximoCheck.forEach((fn) => fn()), 60000);
     </li>`).join("");
     if (top.length > 3) {
       const sec = list.closest("section");
+      const resto = top.length - 3, masTxt = resto === 1 ? "Ver 1 noticia más" : `Ver ${resto} noticias más`;
       const b = document.createElement("button");
-      b.type = "button"; b.className = "btn btn-ghost news-more"; b.textContent = `Ver ${top.length - 3} noticias más`;
+      b.type = "button"; b.className = "btn btn-ghost news-more"; b.textContent = masTxt;
       b.setAttribute("aria-expanded", "false");
       b.addEventListener("click", () => {
         const abierto = sec.classList.toggle("show-all");
         b.setAttribute("aria-expanded", abierto ? "true" : "false");
-        b.textContent = abierto ? "Ver menos" : `Ver ${top.length - 3} noticias más`;
+        b.textContent = abierto ? "Ver menos" : masTxt;
       });
       list.after(b);
     }
-  }).catch(() => { list.closest("section").hidden = true; });
+  }).catch(ocultar);
 })();
+
+// Siguiente sesión ya confirmada, mientras se captura en la hoja (pestaña Eventos). Se retira sola al pasar la fecha.
+const FECHA_CONFIRMADA = { fecha: "2027-01-07", hora: "09:00", organizador: "ANIFE" };
 
 (function eventos() {
   const card = document.querySelector("[data-jueves]");
   const more = document.querySelector("[data-events-more]");
   const joinBtn = document.querySelector("[data-jueves-link]");
   const pop = document.querySelector("[data-jpop]");
+  const confirmada = mx(FECHA_CONFIRMADA.fecha, FECHA_CONFIRMADA.hora);
   const cuandoDe = (d) => {
     const t = d.toLocaleString("es-MX", { timeZone: "America/Mexico_City", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
     return t.charAt(0).toUpperCase() + t.slice(1) + " (centro de México)";
@@ -574,6 +586,10 @@ setInterval(() => proximoCheck.forEach((fn) => fn()), 60000);
             <h3 class="jn-topic">${esc(p.tema)}</h3>
             ${p.expositor ? `<p class="jn-by">${esc(p.expositor)}</p>` : ""}
             ${p.evento ? `<p class="jn-ev">${esc(p.evento)}</p>` : ""}`
+          : vigente(new Date(confirmada.getTime() + 30 * 60000))
+          ? `<p class="jn-when">${esc(FECHA_CONFIRMADA.organizador)} · ${esc(cuandoDe(confirmada))}</p>
+            <h3 class="jn-topic">Arrancamos 2027: nos vemos el jueves 7 de enero.</h3>
+            <p class="jn-by">Pronto publicaremos el tema y la liga de registro. <a href="${waLink("Hola, quiero que me avisen del evento con ANIFE del jueves 7 de enero.")}" target="_blank" rel="noopener">Avísame por WhatsApp</a></p>`
           : `<p class="jn-when">Próximo evento</p><h3 class="jn-topic">Pronto anunciaremos la siguiente sesión.</h3>
             <p class="jn-by"><a href="${waLink("Hola, quiero que me avisen del próximo evento de CUMPLIFIX, S.C.")}" target="_blank" rel="noopener">Avísame por WhatsApp</a></p>`;
         if (card.dataset.html !== html) { card.innerHTML = html; card.dataset.html = html; }

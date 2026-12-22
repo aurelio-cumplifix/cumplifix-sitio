@@ -130,7 +130,7 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
   <link rel="icon" type="image/png" href="/assets/img/logo-128.png">
   <link rel="apple-touch-icon" href="/assets/img/logo-128.png">
   <script type="application/ld+json">{json.dumps(ld_json, ensure_ascii=False).replace("</", "<\\/")}</script>
-  <script src="/assets/js/boot.js?v=20261008b"></script>
+  <script src="/assets/js/boot.js?v=20261222a"></script>
   <script src="/assets/js/legal.js?v=20261008c" defer></script>
   <link rel="preload" href="/assets/fonts/raleway-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
