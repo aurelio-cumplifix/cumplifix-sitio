@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CUMPLIFIX S.C.//Academia T2 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Academia CUMPLIFIX\, S.C. · Sesión 2
+X-WR-TIMEZONE:America/Mexico_City
+BEGIN:VTIMEZONE
+TZID:America/Mexico_City
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0600
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-02@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270224T100000
+DTEND;TZID=America/Mexico_City:20270224T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Llegó la visita
+DESCRIPTION:Sesión 2 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Qué revisa la CONDUSEF en una visita de verificaci
+ ón\; El expediente que debes tener listo desde el primer día\; Del acta 
+ a las observaciones: cómo contestar. Preinscripción: https://forms.gle/M
+ BQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: https://cumplifix.com/aca
+ demia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+END:VCALENDAR

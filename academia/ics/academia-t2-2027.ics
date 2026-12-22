@@ -1,0 +1,175 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CUMPLIFIX S.C.//Academia T2 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Academia CUMPLIFIX\, S.C. · Temporada 2 (2027)
+X-WR-TIMEZONE:America/Mexico_City
+BEGIN:VTIMEZONE
+TZID:America/Mexico_City
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0600
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-01@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270127T100000
+DTEND;TZID=America/Mexico_City:20270127T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Calcula y verifica el CAT de tu produc
+ to
+DESCRIPTION:Sesión 1 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Metodología de Banxico y lo que cambia con la Circ
+ ular 14/2026\; Qué comisiones y seguros entran al CAT y cuáles no\; La e
+ videncia y los papeles de trabajo que te pedirá la autoridad. Preinscripc
+ ión: https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: 
+ https://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-02@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270224T100000
+DTEND;TZID=America/Mexico_City:20270224T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Llegó la visita
+DESCRIPTION:Sesión 2 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Qué revisa la CONDUSEF en una visita de verificaci
+ ón\; El expediente que debes tener listo desde el primer día\; Del acta 
+ a las observaciones: cómo contestar. Preinscripción: https://forms.gle/M
+ BQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: https://cumplifix.com/aca
+ demia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-03@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270317T100000
+DTEND;TZID=America/Mexico_City:20270317T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · El CAT en tu publicidad
+DESCRIPTION:Sesión 3 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Cómo se expresa el CAT en anuncios\, redes y sitio
+  web\; Leyendas\, fecha de cálculo y CAT promedio\; Errores de publicidad
+  que terminan en sanción. Preinscripción: https://forms.gle/MBQX7fNTViLh
+ Qo276 . Dudas: 55 7146 2367. Detalle: https://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-04@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270428T100000
+DTEND;TZID=America/Mexico_City:20270428T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Contratos blindados 2027
+DESCRIPTION:Sesión 4 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Cláusulas que la CONDUSEF observa una y otra vez\;
+  Contrato\, carátula y RECO: los mismos nombres de comisión\; Cómo deja
+ r tu paquete listo para el RECA. Preinscripción: https://forms.gle/MBQX7f
+ NTViLhQo276 . Dudas: 55 7146 2367. Detalle: https://cumplifix.com/academia
+ /
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-05@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270526T100000
+DTEND;TZID=America/Mexico_City:20270526T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · De la supervisión al PCF
+DESCRIPTION:Sesión 5 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Supervisión de productos y servicios: qué te pide
+ n\; Cómo contestar un programa de cumplimiento forzoso\; Plazos\, evidenc
+ ia y seguimiento. Preinscripción: https://forms.gle/MBQX7fNTViLhQo276 . D
+ udas: 55 7146 2367. Detalle: https://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-06@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270623T100000
+DTEND;TZID=America/Mexico_City:20270623T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · La UNE ante la CONDUSEF
+DESCRIPTION:Sesión 6 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: La queja en SIGE: contestación e informe\; Audienc
+ ia de conciliación: cómo prepararla\; Indicadores de la UNE que sí revi
+ san. Preinscripción: https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146
+  2367. Detalle: https://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-07@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270721T100000
+DTEND;TZID=America/Mexico_City:20270721T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Cobranza sin sanciones: REDECO
+DESCRIPTION:Sesión 7 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Despachos externos y su registro\; Quejas REDECO: c
+ ontestación y bitácora\; Lo que tu despacho no puede hacer. Preinscripci
+ ón: https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: h
+ ttps://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-08@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270818T100000
+DTEND;TZID=America/Mexico_City:20270818T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Construyendo tu estado de cuenta
+DESCRIPTION:Sesión 8 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Requisitos para crédito y para ahorro\; CAT\, GAT\
+ , comisiones y movimientos\; Revisión criterio por criterio. Preinscripci
+ ón: https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: h
+ ttps://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-09@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270922T100000
+DTEND;TZID=America/Mexico_City:20270922T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Tu sitio web en cumplimiento
+DESCRIPTION:Sesión 9 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Tu sitio desde cero con transparencia\; Informació
+ n obligatoria y dónde va\; Publicidad y avisos en línea. Preinscripción
+ : https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: http
+ s://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-10@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20271020T100000
+DTEND;TZID=America/Mexico_City:20271020T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Del oficio a la multa
+DESCRIPTION:Sesión 10 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (2
+ 027). En línea. Temas: Del requerimiento al procedimiento sancionador\; A
+ rgumentos que sí funcionan en la defensa\; Con abogado invitado. Preinscr
+ ipción: https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detall
+ e: https://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-11@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20271124T100000
+DTEND;TZID=America/Mexico_City:20271124T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Cierre 2027 y Buró
+DESCRIPTION:Sesión 11 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (2
+ 027). En línea. Temas: Lo que revela el Buró de Entidades Financieras\; 
+ Cierre regulatorio 2027\; Tu agenda 2028. Preinscripción: https://forms.g
+ le/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: https://cumplifix.com
+ /academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+END:VCALENDAR

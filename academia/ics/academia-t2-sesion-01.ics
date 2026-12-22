@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CUMPLIFIX S.C.//Academia T2 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Academia CUMPLIFIX\, S.C. · Sesión 1
+X-WR-TIMEZONE:America/Mexico_City
+BEGIN:VTIMEZONE
+TZID:America/Mexico_City
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0600
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:academia-t2-2027-sesion-01@cumplifix.com
+DTSTAMP:20261221T120000Z
+DTSTART;TZID=America/Mexico_City:20270127T100000
+DTEND;TZID=America/Mexico_City:20270127T130000
+SUMMARY:Academia CUMPLIFIX\, S.C. · Calcula y verifica el CAT de tu produc
+ to
+DESCRIPTION:Sesión 1 de 11 de la Academia CUMPLIFIX\, S.C. Temporada 2 (20
+ 27). En línea. Temas: Metodología de Banxico y lo que cambia con la Circ
+ ular 14/2026\; Qué comisiones y seguros entran al CAT y cuáles no\; La e
+ videncia y los papeles de trabajo que te pedirá la autoridad. Preinscripc
+ ión: https://forms.gle/MBQX7fNTViLhQo276 . Dudas: 55 7146 2367. Detalle: 
+ https://cumplifix.com/academia/
+LOCATION:En línea
+URL:https://cumplifix.com/academia/
+END:VEVENT
+END:VCALENDAR
