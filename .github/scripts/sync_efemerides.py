@@ -38,8 +38,15 @@ LINKEDIN = "https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimient
 WHATSAPP = "https://wa.me/525571462367?text=" + urllib.parse.quote("Hola, quiero recibir las Efemérides del Cumplimiento.")
 # Liga del canal de WhatsApp (https://whatsapp.com/channel/…); vacía, el botón del canal no aparece
 CANAL_WHATSAPP = os.environ.get("EFEMERIDES_CANAL_WA", "")
-VERSION_CSS = "20261122a"
-VERSION_JS = "20261122a"
+VERSION_CSS = "20261230a"
+VERSION_JS = "20261230a"
+# Sectores de la agenda regulatoria. El tercer dato es la opción de «Tipo de Institución» del formulario de la
+# Red (entry.1454990650), que llega marcada; SOFIPO y SOCAP son opciones distintas, así que ahí no se marca nada
+SECTORES = [("banca", "Banca", "Banco"), ("sofom_enr", "SOFOM E.N.R.", "SOFOM ENR"), ("sofom_er", "SOFOM E.R.", "SOFOM ER"),
+            ("seguros", "Seguros", "Aseguradora"), ("eacp", "SOFIPO / SOCAP", ""), ("uniones", "Uniones de Crédito", "Unión de Crédito"),
+            ("ifpe", "IFPE", "IFPE"), ("ifc", "IFC", "IFC"), ("bolsa", "Casas de Bolsa", "Casa de Bolsa")]
+IDS_SECTOR = {s[0] for s in SECTORES}
+DIAS_POR_SECTOR = 14  # al elegir sector se suman sus notas de las ediciones de las últimas dos semanas
 
 e = lambda t: html.escape(str(t or ""), quote=True)  # noqa: E731
 
@@ -105,7 +112,21 @@ def escribir(ruta, contenido):
 
 # ---------------------------------------------------------------- plantilla común
 
-def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
+def cierre_red():
+    return f"""    <section class="contact sp-cta" aria-labelledby="ef-cta">
+      <div class="sp-wrap sp-narrow">
+        <h2 id="ef-cta" class="contact-title">Recibe las Efemérides cada mañana</h2>
+        <p class="contact-sub">Únete gratis a la Red CUMPLIFIX: lo más importante del sistema financiero, los vencimientos ante la CONDUSEF y la lectura de nuestro equipo, en tu WhatsApp o tu correo.</p>
+        <div class="sp-ctas">
+          <a class="btn btn-light" href="{e(SUMATE)}" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX</a>
+          <a class="btn btn-ghost-dark" href="{e(CANAL_WHATSAPP or WHATSAPP)}" target="_blank" rel="noopener">{"Sigue el canal de WhatsApp" if CANAL_WHATSAPP else "Escríbenos por WhatsApp"}</a>
+          <a class="btn btn-ghost-dark" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Suscríbete en LinkedIn</a>
+        </div>
+      </div>
+    </section>"""
+
+
+def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json, clase="", fin=""):
     return f"""<!doctype html>
 <html lang="es-MX">
 <head>
@@ -138,7 +159,7 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
   <link rel="stylesheet" href="/assets/css/efemerides.css?v={VERSION_CSS}">
   <script src="/assets/js/efemerides.js?v={VERSION_JS}" defer></script>
 </head>
-<body class="svc-page ef-page">
+<body class="svc-page ef-page{clase}">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="nav is-scrolled">
     <div class="nav-inner">
@@ -158,17 +179,6 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
 
   <main id="contenido">
 {cuerpo}
-    <section class="contact sp-cta" aria-labelledby="ef-cta">
-      <div class="sp-wrap sp-narrow">
-        <h2 id="ef-cta" class="contact-title">Recibe las Efemérides cada mañana</h2>
-        <p class="contact-sub">Únete gratis a la Red CUMPLIFIX: lo más importante del sistema financiero, los vencimientos ante la CONDUSEF y la lectura de nuestro equipo, en tu WhatsApp o tu correo.</p>
-        <div class="sp-ctas">
-          <a class="btn btn-light" href="{e(SUMATE)}" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX</a>
-          <a class="btn btn-ghost-dark" href="{e(CANAL_WHATSAPP or WHATSAPP)}" target="_blank" rel="noopener">{"Sigue el canal de WhatsApp" if CANAL_WHATSAPP else "Escríbenos por WhatsApp"}</a>
-          <a class="btn btn-ghost-dark" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Suscríbete en LinkedIn</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="foot">
@@ -185,7 +195,7 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json):
       </ul>
       <p class="foot-legal">© 2026 CUMPLIFIX, S.C. · Firma de consultoría en cumplimiento normativo. No desarrolla software ni presta servicios de tecnología. CUMPLIFIX, S.C. no forma parte ni actúa en nombre de la CONDUSEF, la CNBV, el Banco de México ni otra autoridad.</p>
     </div>
-  </footer>
+  </footer>{fin}
 </body>
 </html>
 """
@@ -387,6 +397,7 @@ def edicion_html(ed, anterior, siguiente):
       </div>
     </section>""")
 
+    partes.append(cierre_red())
     titulo = f"Efemérides del Cumplimiento · {fecha_larga(f)}"
     primeros = "; ".join(n.get("titulo", "") for n in ed.get("notas", [])[:3])
     descripcion = (f"Lo más importante del sistema financiero el {fecha_larga(f)}: {primeros}")[:300]
@@ -407,62 +418,127 @@ def miniatura(f):
     return f"/assets/img/efemerides/{f}.jpg" if os.path.exists(os.path.join(RAIZ, f"assets/img/efemerides/{f}.jpg")) else ""
 
 
-def indice_html(ediciones):
-    """Portada: la edición de hoy en 30 segundos, la Red y el archivo. Sin ediciones, presenta el boletín."""
+def notas_portada(ediciones):
+    """Las notas de la edición más reciente y, detrás, las de las últimas dos semanas (solo se ven al elegir sector).
+    La nota del día va primero; una misma liga no se repite."""
+    import datetime
+    limite = (datetime.date.fromisoformat(ediciones[0]["fecha"][:10]) - datetime.timedelta(days=DIAS_POR_SECTOR)).isoformat()
+    salida, vistas = [], set()
+    for ed in ediciones:
+        if ed["fecha"][:10] < limite:
+            break
+        for n in sorted(ed.get("notas", []), key=lambda n: not n.get("nota_del_dia")):
+            url = liga(n.get("url"))
+            if url and n.get("titulo") and url not in vistas:
+                vistas.add(url)
+                salida.append((n, url, ed["fecha"], ed is ediciones[0]))
+    return salida
+
+
+def nota_portada(n, url, f, reciente):
+    sect = " ".join(s for s in n.get("sectores") or [] if s in IDS_SECTOR)
+    d = f"{int(f[8:10])} de {MESES[int(f[5:7]) - 1]}"
+    lectura = f'<p class="ef-p-lectura"><b>Lectura CUMPLIFIX, S.C.:</b> {e(n["lectura"])}</p>' if n.get("lectura") else ""
+    etiqueta = f'<b>{e(n.get("etiqueta"))}</b> ' if n.get("etiqueta") else ""
+    return (f'<li data-s="{sect}"{" data-hoy" if reciente else " hidden"}><h3><a href="{e(url)}" target="_blank" rel="noopener nofollow">{e(n["titulo"])}</a></h3>'
+            f'<p class="ef-dato">{etiqueta}{e(n.get("medio"))}{", " if n.get("medio") else ""}{d}</p>{lectura}</li>')
+
+
+def dato_agenda(agenda):
+    """Agenda del portal, revisada: solo campos conocidos, fechas válidas y sectores de la lista."""
+    es_fecha = lambda v: isinstance(v, str) and re.match(r"^\d{4}-\d{2}-\d{2}$", v)  # noqa: E731
+    if not isinstance(agenda, dict):
+        return None
+    obl = [{"r": str(o.get("sistema", ""))[:20], "o": str(o.get("obligacion", ""))[:160], "p": str(o.get("periodo", ""))[:80],
+            "i": o["inicio"], "c": o["cierre"], "s": [s for s in o.get("sectores") or [] if s in IDS_SECTOR]}
+           for o in agenda.get("obligaciones") or [] if es_fecha(o.get("inicio")) and es_fecha(o.get("cierre"))]
+    return {"obligaciones": obl, "inhabiles": [f for f in agenda.get("inhabiles") or [] if es_fecha(f)]} if obl else None
+
+
+def indice_html(ediciones, agenda=None):
+    """Portada por sector: notas, vencimientos ante la CONDUSEF y alta a la Red. Sin ediciones publicadas, los
+    vencimientos y la Red siguen funcionando. Sin JavaScript se ve la edición completa, sin filtrar."""
     ultima = ediciones[0] if ediciones else None
     f = ultima["fecha"] if ultima else ""
     img = miniatura(f) if ultima else ""
-    ctas = f"""<div class="sp-ctas">
-            <a class="btn btn-light" href="{e(SUMATE)}" target="_blank" rel="noopener">Recíbelas gratis</a>
-            {f'<a class="btn btn-ghost-dark" href="/efemerides/{f}/">Leer la edición de hoy</a>' if ultima else
-             f'<a class="btn btn-ghost-dark" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Síguelas en LinkedIn</a>'}
-          </div>"""
-    figura = (f'<figure class="ef-imagen ef-imagen-hoy"><a href="/efemerides/{f}/"><img src="{e(img)}" alt="Imagen de las Efemérides del {e(fecha_larga(f))}" width="{medidas(f)[0]}" height="{medidas(f)[1]}"></a>'
-              f'<figcaption>{e(fecha_larga(f, True))}</figcaption></figure>') if img else ""
-    partes = [f"""    <section class="sp-hero ef-hero" aria-labelledby="ef-title">
-      <div class="sp-wrap ef-hero-grid">
-        <div>
-          <nav class="sp-crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">Efemérides</span></nav>
-          <p class="ef-kicker ef-kicker-claro">Boletín diario · Gratis</p>
-          <h1 id="ef-title" class="sp-title">Efemérides del Cumplimiento <span>El sistema financiero mexicano, cada mañana.</span></h1>
-          <p class="sp-sub">Noticias de la CONDUSEF, la CNBV, el Banco de México y el sector; vencimientos regulatorios e indicadores del día, con la lectura del equipo de CUMPLIFIX, S.C.</p>
-          {ctas}
-        </div>
-        {figura}
+    agenda = dato_agenda(agenda)
+    ind = (ultima or {}).get("indicadores") or {}
+    celdas = "".join(f'<div><dt>{e(nombre)}</dt><dd>{e((pre if not str(ind[k]).startswith(pre) else "") + str(ind[k]))}</dd></div>'
+                     for k, nombre, pre in INDICADORES if str(ind.get(k) or "").strip())
+    botones = "".join(f'<button type="button" data-sector="{i}" data-red="{e(red)}" aria-pressed="{"false" if i else "true"}">{e(nombre)}</button>'
+                      for i, nombre, red in [("", "Todos", "")] + SECTORES)
+    partes = [f"""    <section class="ef-cabecera" aria-labelledby="ef-title">
+      <h1 id="ef-title">Efemérides del Cumplimiento</h1>
+      <div class="ef-bajada">
+        <p class="ef-entrada">Lo que pasa en el sistema financiero mexicano y lo que te vence ante la CONDUSEF, ordenado para tu sector.</p>
+        {f'<p class="ef-fecha">{e(fecha_larga(f, True))}</p>' if ultima else ""}
       </div>
+      {f'<dl class="ef-cifras">{celdas}</dl>' if celdas else ""}
+    </section>
+    <section class="ef-selector" aria-labelledby="ef-pregunta" data-selector hidden>
+      <h2 id="ef-pregunta">¿En qué sector trabajas?</h2>
+      <div class="ef-sectores" role="group" aria-labelledby="ef-pregunta">{botones}</div>
     </section>"""]
     if ultima:
-        tarjetas = []
-        for i, n in enumerate(ultima.get("notas", [])[:6]):
-            url = liga(n.get("url"))
-            tit = f'<a href="{e(url)}" target="_blank" rel="noopener nofollow">{e(n.get("titulo"))}</a>' if url else e(n.get("titulo"))
-            tarjetas.append(f"""<li class="ef-tarjeta{" ef-tarjeta-dia" if n.get("nota_del_dia") else ""}">
-            <div class="ef-meta">{f'<span class="ef-tag">{e(n.get("etiqueta"))}</span>' if n.get("etiqueta") else ""}<span>{e(n.get("medio"))}</span></div>
-            <h3>{tit}</h3></li>""")
-        partes.append(f"""    <section class="sp-sec ef-sec" aria-labelledby="ef-hoy">
-      <div class="sp-wrap">
-        <div class="ef-encabezado">
-          <div><p class="ef-kicker">{e(fecha_larga(f, True))}</p><h2 id="ef-hoy" class="sp-h2">Hoy en 30 segundos</h2></div>
-          {compartir(f"{SITIO}/efemerides/{f}/", f"Efemérides del Cumplimiento · {fecha_larga(f)}")}
-        </div>
-        <ul class="ef-tarjetas">{"".join(tarjetas)}</ul>
-        <p class="ef-mas"><a class="btn" href="/efemerides/{f}/">Leer la edición completa</a></p>
-      </div>
-    </section>""")
+        filas = "".join(nota_portada(*x) for x in notas_portada(ediciones))
+        izquierda = f"""<section class="ef-notas-hoy" aria-labelledby="ef-t-notas">
+        <h2 id="ef-t-notas" class="ef-rotulo" aria-live="polite">La edición de hoy</h2>
+        <ul class="ef-lista ef-lista-1" id="ef-lista">{filas}</ul>
+        <h2 class="ef-corte" id="ef-t-todos" hidden>Para todos los sectores</h2>
+        <ul class="ef-lista" id="ef-generales"></ul>
+        <div class="ef-acciones"><a class="btn btn-ghost" href="/efemerides/{f}/">Leer la edición completa</a>
+        {compartir(f"{SITIO}/efemerides/{f}/", f"Efemérides del Cumplimiento · {fecha_larga(f)}")}</div>
+        <p class="ef-letra">Cada título lleva al medio que publicó la nota. La Lectura es la opinión del equipo de CUMPLIFIX, S.C.; es información general y no constituye asesoría legal para un caso concreto.</p>
+      </section>""".replace("La edición de hoy", "Edición del " + fecha_larga(f, True).lower(), 1)
     else:
-        partes.append("""    <section class="sp-sec ef-sec" aria-labelledby="ef-que">
-      <div class="sp-wrap">
-        <h2 id="ef-que" class="sp-h2">Qué trae cada edición</h2>
-        <ul class="ef-tarjetas ef-que">
-          <li class="ef-tarjeta"><p class="ef-kicker">Radar</p><h3>Lo que importa del sistema financiero</h3><p>CONDUSEF, CNBV, Banco de México, UIF y el sector, sin ruido.</p></li>
-          <li class="ef-tarjeta"><p class="ef-kicker">Agenda</p><h3>Tus vencimientos ante la CONDUSEF</h3><p>Lo que vence esta semana según la Disposición en Materia de Registros.</p></li>
-          <li class="ef-tarjeta"><p class="ef-kicker">Indicadores</p><h3>Dólar, UDIS y TIIE del día</h3><p>Los números que tu área necesita, en una sola mirada.</p></li>
-          <li class="ef-tarjeta"><p class="ef-kicker">Lectura CUMPLIFIX</p><h3>Qué significa para tu institución</h3><p>La opinión de nuestro equipo sobre la nota del día.</p></li>
+        izquierda = f"""<section class="ef-notas-hoy" aria-labelledby="ef-t-notas">
+        <h2 id="ef-t-notas" class="ef-corte ef-corte-1">Qué trae cada edición</h2>
+        <ul class="ef-lista">
+          <li><h3>Lo que importa del sistema financiero</h3><p>CONDUSEF, CNBV, Banco de México, UIF y tu sector. Sin nota roja ni política.</p></li>
+          <li><h3>Tus vencimientos ante la CONDUSEF</h3><p>Lo que toca validar o presentar según la Disposición en Materia de Registros.</p></li>
+          <li><h3>Dólar, UDIS y TIIE</h3><p>Los indicadores que tu área consulta a diario.</p></li>
+          <li><h3>Lectura CUMPLIFIX, S.C.</h3><p>Qué significa la nota del día para tu institución, en opinión de nuestro equipo.</p></li>
         </ul>
-        <p class="sp-note">Las ediciones publicadas aparecerán aquí. Mientras tanto, súmate a la Red para recibirlas en tu WhatsApp o tu correo.</p>
+        <div class="ef-acciones"><a class="btn btn-ghost" href="{e(LINKEDIN)}" target="_blank" rel="noopener">Lee las ediciones en LinkedIn</a></div>
+      </section>"""
+    derecha = f"""<aside class="ef-vence" id="vencimientos" aria-labelledby="ef-t-vence" data-vence>
+        <h2 id="ef-t-vence">Tus fechas ante la CONDUSEF</h2>
+        <p data-vence-resumen>Consulta qué te toca validar o presentar este mes, según tu sector.</p>
+        <div class="ef-calendario" data-vence-mes aria-hidden="true"></div>
+        <ol class="ef-fechas" data-vence-fechas></ol>
+        <p class="ef-fundamento">Conforme a la Disposición en Materia de Registros ante la CONDUSEF (DOF 14-oct-2022). Confirma lo que aplica a tu institución.</p>
+        <a href="https://agenda.cumplifix.com/?utm_source=cumplifix.com&amp;utm_medium=web&amp;utm_campaign=efemerides">Ver el año completo en la agenda</a>
+      </aside>"""
+    partes.append(f"""    <div class="ef-edicion" id="noticias">
+      {izquierda}
+      {derecha}
+    </div>""")
+    if agenda:
+        partes.append('    <script type="application/json" id="ef-agenda-datos">'
+                      + json.dumps(agenda, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>")
+    partes.append(f"""    <section class="ef-suscribe" id="suscribete" aria-labelledby="ef-t-sus">
+      <div>
+        <h2 id="ef-t-sus">Recíbelas cada mañana, gratis.</h2>
+        <p>Únete a la Red CUMPLIFIX, S.C., con más de 1,000 profesionales del cumplimiento financiero en México.</p>
+        <div class="sp-ctas">
+          <a class="btn btn-light" href="{e(SUMATE)}" target="_blank" rel="noopener" data-alta>Únete a la Red</a>
+          <a class="btn btn-ghost-dark" href="{e(CANAL_WHATSAPP or LINKEDIN)}" target="_blank" rel="noopener">{"Sigue el canal de WhatsApp" if CANAL_WHATSAPP else "Suscríbete en LinkedIn"}</a>
+        </div>
+        <p class="ef-letra">El registro se abre en Google Forms y toma menos de 2 minutos. Tus datos se tratan conforme al <a href="/aviso-de-privacidad.html">Aviso de Privacidad</a> y puedes pedir tu baja cuando quieras en <a href="mailto:info@cumplifix.com?subject=Baja%20de%20las%20Efem%C3%A9rides">info@cumplifix.com</a>.</p>
+      </div>
+      <ul>
+        <li><b>Efemérides del Cumplimiento</b>Lo más relevante del DOF, la CONDUSEF, la CNBV y el sector, en tu WhatsApp o tu correo.</li>
+        <li><b>Alertas regulatorias</b>Suplantaciones de identidad, cambios a disposiciones y plazos.</li>
+        <li><b>Jueves CUMPLIFIX, S.C.</b>Charlas para oficiales y encargados de cumplimiento con nuestro equipo.</li>
+      </ul>
+    </section>
+    <section class="ef-como" aria-labelledby="ef-t-como">
+      <h2 id="ef-t-como">Una persona del equipo elige cada nota</h2>
+      <div>
+        <p>Revisamos el Diario Oficial, los comunicados de la CONDUSEF y los principales medios financieros del país. Dejamos fuera la nota roja, la política y lo que no toca al sistema financiero.</p>
+        <p>Cada título lleva a la publicación original, para que la leas completa en su fuente.</p>
       </div>
     </section>""")
-    partes.append(banda_red("Únete a la Red CUMPLIFIX"))
     if len(ediciones) > 1:
         meses = {}
         for ed in ediciones[1:]:
@@ -484,13 +560,17 @@ def indice_html(ediciones):
         {"".join(archivo)}
       </div>
     </section>""")
+    movil = f"""
+  <div class="ef-movil" data-movil>
+    <a class="btn" href="{e(SUMATE)}" target="_blank" rel="noopener" data-alta>Recíbelas gratis</a>
+    <a class="btn ef-movil-wa" href="{e(wa_liga("Efemérides del Cumplimiento, de CUMPLIFIX, S.C.: " + SITIO + "/efemerides/"))}" target="_blank" rel="noopener" data-wa-sector>Compartir</a>
+  </div>"""
     canonica = f"{SITIO}/efemerides/"
     og = f"{SITIO}{img}" if img else f"{SITIO}/assets/img/og-cumplifix.jpg"
     descripcion = "Boletín diario de CUMPLIFIX, S.C.: noticias del sistema financiero mexicano, vencimientos ante la CONDUSEF, indicadores y la lectura de nuestro equipo."
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Efemérides del Cumplimiento",
           "description": descripcion, "url": canonica, "inLanguage": "es-MX", "publisher": organizacion()}
-    return pagina("Efemérides del Cumplimiento · CUMPLIFIX, S.C.", descripcion, canonica, og, "\n".join(partes), ld)
-
+    return pagina("Efemérides del Cumplimiento · CUMPLIFIX, S.C.", descripcion, canonica, og, "\n".join(partes), ld, " ef-portada", movil)
 
 # ---------------------------------------------------------------- imágenes y sitemap
 
@@ -553,7 +633,7 @@ def main():
         anterior = fechas[i + 1] if i + 1 < len(fechas) else None
         siguiente = fechas[i - 1] if i > 0 else None
         cambios += escribir(f"efemerides/{ed['fecha']}/index.html", edicion_html(ed, anterior, siguiente))
-    cambios += escribir("efemerides/index.html", indice_html(ediciones))
+    cambios += escribir("efemerides/index.html", indice_html(ediciones, datos.get("agenda")))
     cambios += actualizar_sitemap(ediciones)
     # Ediciones que el equipo quitó del sitio: se borran sus páginas e imágenes
     carpeta = os.path.join(RAIZ, "efemerides")

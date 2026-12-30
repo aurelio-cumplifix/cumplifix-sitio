@@ -114,3 +114,103 @@
   .ef-ed, .ef-imagen a, .ef-sh { transition: none; }
   .ef-ed:hover, .ef-imagen a:hover { transform: none; }
 }
+
+/* ---------- Portada por sector (dic-2026) ---------- */
+.ef-portada #contenido { max-width: 1440px; margin: 0 auto; }
+.ef-portada .nav-inner { max-width: 1440px; }
+.ef-portada .foot-inner { max-width: calc(1440px - 2 * var(--gutter)); }
+.ef-portada h1, .ef-portada h2 { text-wrap: balance; font-feature-settings: "lnum"; }
+.ef-portada p { text-wrap: pretty; }
+.ef-cabecera { padding: calc(var(--nav-h) + clamp(40px, 6vw, 80px)) var(--gutter) 0; }
+.ef-cabecera h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 8.1vw, 6rem); line-height: .96; letter-spacing: -.04em; }
+.ef-bajada { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 60px; margin-top: clamp(20px, 2.6vw, 34px); }
+.ef-entrada { max-width: 34em; font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.45; color: var(--ink-2); }
+.ef-fecha { font-weight: 600; }
+.ef-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: clamp(28px, 4vw, 48px) 0 0; border: solid var(--line); border-width: 1px 0; }
+.ef-cifras div { padding: 14px 0; }
+.ef-cifras dt { font-size: .9375rem; color: var(--ink-2); }
+.ef-cifras dd { margin: 0; font-weight: 650; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+.ef-selector { padding: clamp(36px, 5vw, 64px) var(--gutter) 0; }
+.ef-selector h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -.03em; line-height: 1.1; }
+.ef-sectores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.ef-sectores button { min-height: 46px; padding: 8px 20px; border: 1px solid #7C8499; border-radius: 999px; background: transparent; color: var(--fg); font: 500 1rem/1.2 var(--text); white-space: nowrap; cursor: pointer;
+  transition: background-color .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out); }
+.ef-sectores button:hover { border-color: var(--accent-text); color: var(--accent-text); }
+.ef-sectores button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--ground); }
+
+.ef-edicion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: clamp(36px, 5vw, 84px); align-items: start; padding: clamp(36px, 4vw, 56px) var(--gutter) clamp(64px, 8vw, 112px); }
+.ef-rotulo { font: 600 1.125rem/1.4 var(--text); letter-spacing: 0; color: var(--ink-2); }
+.ef-corte { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 44px 0 14px; }
+.ef-corte-1 { margin-top: 0; font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.ef-lista { list-style: none; margin: 0; padding: 0; }
+.ef-lista li { padding: 18px 0; border-top: 1px solid var(--line); }
+.ef-lista h3 { font: 600 1.1875rem/1.38 var(--text); letter-spacing: 0; max-width: 40em; }
+.ef-lista a { color: var(--fg); text-decoration: none; }
+.ef-lista a:hover { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.ef-lista p { margin-top: 6px; color: var(--ink-2); max-width: 62ch; }
+.ef-lista .ef-dato { font-size: .9375rem; }
+.ef-dato b { color: var(--accent-text); font-weight: 600; margin-right: 4px; }
+.ef-p-lectura b { color: var(--fg); font-weight: 600; }
+.ef-lista-1 li:first-child { border-top: 0; padding: 12px 0 32px; }
+.ef-lista-1 li:first-child h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.2vw, 2.7rem); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; font-feature-settings: "lnum"; }
+.ef-lista-1 li:first-child .ef-largo { font-size: clamp(1.4rem, 2.5vw, 2.1rem); line-height: 1.18; }
+.ef-lista-1 li:first-child p { margin-top: 12px; }
+.ef-acciones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
+.ef-letra { margin-top: 20px; font-size: .875rem; line-height: 1.55; color: var(--ink-2); max-width: 65ch; }
+
+.ef-vence { position: sticky; top: calc(var(--nav-h) + 24px); padding: 32px 30px; border-radius: 28px; background: #0B1430; color: #fff; }
+:root[data-theme="dark"] .ef-vence { background: #121A36; }
+.ef-vence h2 { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1.08; letter-spacing: -.03em; }
+.ef-vence > p { margin-top: 10px; color: var(--on-dark-2); }
+.ef-vence a { display: inline-block; margin-top: 14px; padding: 8px 0; color: #fff; font-weight: 600; text-underline-offset: .2em; }
+.ef-calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 22px 0; font-size: .9375rem; font-variant-numeric: tabular-nums; text-align: center; }
+.ef-calendario:empty { display: none; }
+.ef-calendario span { display: grid; place-items: center; height: 36px; border-radius: 9px; color: var(--on-dark-2); }
+.ef-calendario .d { height: 24px; font-size: .8125rem; }
+.ef-calendario .v { background: #1C46DC; color: #fff; font-weight: 650; }
+.ef-calendario .r { background: #24356F; color: #fff; }
+.ef-calendario .q { box-shadow: inset 0 0 0 2px #38B6FF; color: #fff; font-weight: 650; }
+.ef-calendario .hoy { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; color: #fff; }
+.ef-fechas { list-style: none; margin: 0; padding: 0; }
+.ef-fechas li { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .16); line-height: 1.45; }
+.ef-fechas b { display: flex; align-items: center; gap: 9px; font-weight: 650; }
+.ef-fechas i { flex: none; width: 12px; height: 12px; border-radius: 4px; }
+.ef-fechas .v { background: #1C46DC; box-shadow: 0 0 0 1px #6D8BF2; }
+.ef-fechas .r { background: #24356F; box-shadow: 0 0 0 1px #6D8BF2; }
+.ef-fechas .q { box-shadow: inset 0 0 0 2px #38B6FF; }
+.ef-fechas span { display: block; margin-top: 3px; font-size: .9375rem; color: var(--on-dark-2); }
+.ef-vence .ef-fundamento { font-size: .8125rem; line-height: 1.5; }
+
+.ef-suscribe { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; margin: 0 clamp(0px, 2vw, 28px); padding: clamp(48px, 7vw, 92px) clamp(20px, 6vw, 88px); border-radius: clamp(0px, 3vw, 40px); background: #1C46DC; color: #fff; scroll-margin-top: calc(var(--nav-h) + 12px); }
+.ef-suscribe h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -.035em; }
+.ef-suscribe h2 + p { margin-top: 20px; font-size: 1.1875rem; max-width: 32em; }
+.ef-suscribe .ef-letra, .ef-suscribe .ef-letra a { color: #E3E9FF; }
+.ef-suscribe ul { list-style: none; margin: 0; padding: 0; }
+.ef-suscribe li { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .3); color: #E3E9FF; }
+.ef-suscribe li:first-child { border-top: 0; }
+.ef-suscribe li b { display: block; color: #fff; font-size: 1.1875rem; }
+.ef-suscribe :focus-visible, .ef-vence :focus-visible { outline-color: #fff; }
+
+.ef-como { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 6vw, 96px); padding: clamp(64px, 8vw, 120px) var(--gutter); }
+.ef-como h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.05; letter-spacing: -.03em; }
+.ef-como p { max-width: 38em; }
+.ef-como p + p { margin-top: 16px; }
+.ef-movil { display: none; }
+
+@media (max-width: 1000px) {
+  .ef-edicion, .ef-suscribe, .ef-como { grid-template-columns: minmax(0, 1fr); }
+  .ef-vence { position: static; width: 100%; max-width: 560px; }
+}
+@media (max-width: 700px) {
+  .ef-cifras { grid-template-columns: repeat(3, 1fr); }
+  .ef-cifras dd { font-size: 1.0625rem; }
+  .ef-sectores { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; scrollbar-width: none; }
+  .ef-vence { padding: 28px 22px; }
+  .ef-movil { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .35s var(--ease-out), visibility .35s; }
+  .ef-movil.is-visible { transform: none; visibility: visible; }
+  .ef-movil .btn { min-height: 48px; padding: 8px 10px; font-size: .9375rem; }
+  .ef-movil .ef-movil-wa, .ef-movil .ef-movil-wa:hover { background: #0B6B37; color: #fff; }
+  .ef-portada .foot { padding-bottom: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .ef-movil, .ef-sectores button { transition: none; } }

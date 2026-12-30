@@ -27,10 +27,10 @@
   <link rel="preload" href="/assets/fonts/raleway-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css?v=20261016c">
-  <link rel="stylesheet" href="/assets/css/efemerides.css?v=20261122a">
-  <script src="/assets/js/efemerides.js?v=20261122a" defer></script>
+  <link rel="stylesheet" href="/assets/css/efemerides.css?v=20261230a">
+  <script src="/assets/js/efemerides.js?v=20261230a" defer></script>
 </head>
-<body class="svc-page ef-page">
+<body class="svc-page ef-page ef-portada">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="nav is-scrolled">
     <div class="nav-inner">
@@ -49,62 +49,60 @@
   </header>
 
   <main id="contenido">
-    <section class="sp-hero ef-hero" aria-labelledby="ef-title">
-      <div class="sp-wrap ef-hero-grid">
-        <div>
-          <nav class="sp-crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">Efemérides</span></nav>
-          <p class="ef-kicker ef-kicker-claro">Boletín diario · Gratis</p>
-          <h1 id="ef-title" class="sp-title">Efemérides del Cumplimiento <span>El sistema financiero mexicano, cada mañana.</span></h1>
-          <p class="sp-sub">Noticias de la CONDUSEF, la CNBV, el Banco de México y el sector; vencimientos regulatorios e indicadores del día, con la lectura del equipo de CUMPLIFIX, S.C.</p>
-          <div class="sp-ctas">
-            <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLScCgcjU_SuPwckUzqtYeDw71TXQvBY4b-7y8-2gVvBJ-ZXTwQ/viewform?usp=pp_url&amp;entry.552876612=Efem%C3%A9rides%20del%20Cumplimiento" target="_blank" rel="noopener">Recíbelas gratis</a>
-            <a class="btn btn-ghost-dark" href="https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimiento-7399972818269982720/" target="_blank" rel="noopener">Síguelas en LinkedIn</a>
-          </div>
-        </div>
+    <section class="ef-cabecera" aria-labelledby="ef-title">
+      <h1 id="ef-title">Efemérides del Cumplimiento</h1>
+      <div class="ef-bajada">
+        <p class="ef-entrada">Lo que pasa en el sistema financiero mexicano y lo que te vence ante la CONDUSEF, ordenado para tu sector.</p>
         
       </div>
+      
     </section>
-    <section class="sp-sec ef-sec" aria-labelledby="ef-que">
-      <div class="sp-wrap">
-        <h2 id="ef-que" class="sp-h2">Qué trae cada edición</h2>
-        <ul class="ef-tarjetas ef-que">
-          <li class="ef-tarjeta"><p class="ef-kicker">Radar</p><h3>Lo que importa del sistema financiero</h3><p>CONDUSEF, CNBV, Banco de México, UIF y el sector, sin ruido.</p></li>
-          <li class="ef-tarjeta"><p class="ef-kicker">Agenda</p><h3>Tus vencimientos ante la CONDUSEF</h3><p>Lo que vence esta semana según la Disposición en Materia de Registros.</p></li>
-          <li class="ef-tarjeta"><p class="ef-kicker">Indicadores</p><h3>Dólar, UDIS y TIIE del día</h3><p>Los números que tu área necesita, en una sola mirada.</p></li>
-          <li class="ef-tarjeta"><p class="ef-kicker">Lectura CUMPLIFIX</p><h3>Qué significa para tu institución</h3><p>La opinión de nuestro equipo sobre la nota del día.</p></li>
+    <section class="ef-selector" aria-labelledby="ef-pregunta" data-selector hidden>
+      <h2 id="ef-pregunta">¿En qué sector trabajas?</h2>
+      <div class="ef-sectores" role="group" aria-labelledby="ef-pregunta"><button type="button" data-sector="" data-red="" aria-pressed="true">Todos</button><button type="button" data-sector="banca" data-red="Banco" aria-pressed="false">Banca</button><button type="button" data-sector="sofom_enr" data-red="SOFOM ENR" aria-pressed="false">SOFOM E.N.R.</button><button type="button" data-sector="sofom_er" data-red="SOFOM ER" aria-pressed="false">SOFOM E.R.</button><button type="button" data-sector="seguros" data-red="Aseguradora" aria-pressed="false">Seguros</button><button type="button" data-sector="eacp" data-red="" aria-pressed="false">SOFIPO / SOCAP</button><button type="button" data-sector="uniones" data-red="Unión de Crédito" aria-pressed="false">Uniones de Crédito</button><button type="button" data-sector="ifpe" data-red="IFPE" aria-pressed="false">IFPE</button><button type="button" data-sector="ifc" data-red="IFC" aria-pressed="false">IFC</button><button type="button" data-sector="bolsa" data-red="Casa de Bolsa" aria-pressed="false">Casas de Bolsa</button></div>
+    </section>
+    <div class="ef-edicion" id="noticias">
+      <section class="ef-notas-hoy" aria-labelledby="ef-t-notas">
+        <h2 id="ef-t-notas" class="ef-corte ef-corte-1">Qué trae cada edición</h2>
+        <ul class="ef-lista">
+          <li><h3>Lo que importa del sistema financiero</h3><p>CONDUSEF, CNBV, Banco de México, UIF y tu sector. Sin nota roja ni política.</p></li>
+          <li><h3>Tus vencimientos ante la CONDUSEF</h3><p>Lo que toca validar o presentar según la Disposición en Materia de Registros.</p></li>
+          <li><h3>Dólar, UDIS y TIIE</h3><p>Los indicadores que tu área consulta a diario.</p></li>
+          <li><h3>Lectura CUMPLIFIX, S.C.</h3><p>Qué significa la nota del día para tu institución, en opinión de nuestro equipo.</p></li>
         </ul>
-        <p class="sp-note">Las ediciones publicadas aparecerán aquí. Mientras tanto, súmate a la Red para recibirlas en tu WhatsApp o tu correo.</p>
-      </div>
-    </section>
-    <section class="sp-sec ef-sec ef-red" aria-labelledby="ef-red">
-      <div class="sp-wrap ef-red-grid">
-        <div>
-          <p class="ef-kicker">Red CUMPLIFIX · Gratis</p>
-          <h2 id="ef-red" class="sp-h2">Únete a la Red CUMPLIFIX</h2>
-          <p class="sp-lead">Súmate a la red de oficiales y encargados de cumplimiento que cada día leen lo que pasa en el sistema financiero mexicano antes que nadie.</p>
-          <div class="sp-ctas">
-            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCgcjU_SuPwckUzqtYeDw71TXQvBY4b-7y8-2gVvBJ-ZXTwQ/viewform?usp=pp_url&amp;entry.552876612=Efem%C3%A9rides%20del%20Cumplimiento" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX</a>
-            
-            <a class="btn btn-ghost" href="https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimiento-7399972818269982720/" target="_blank" rel="noopener">Suscríbete en LinkedIn</a>
-          </div>
-        </div>
-        <ul class="ef-beneficios">
-          <li><b>Las Efemérides, cada mañana</b><span>Noticias del sector, vencimientos ante la CONDUSEF e indicadores, en tu WhatsApp o tu correo.</span></li>
-          <li><b>Alertas regulatorias</b><span>Suplantaciones de identidad, cambios a disposiciones y lo que la autoridad acaba de publicar.</span></li>
-          <li><b>Jueves CUMPLIFIX</b><span>Sesiones para oficiales y encargados de cumplimiento con nuestro equipo.</span></li>
-          <li><b>Herramientas</b><span>Tu calendario de vencimientos en <a href="https://agenda.cumplifix.com/">agenda.cumplifix.com</a>.</span></li>
-        </ul>
-      </div>
-    </section>
-    <section class="contact sp-cta" aria-labelledby="ef-cta">
-      <div class="sp-wrap sp-narrow">
-        <h2 id="ef-cta" class="contact-title">Recibe las Efemérides cada mañana</h2>
-        <p class="contact-sub">Únete gratis a la Red CUMPLIFIX: lo más importante del sistema financiero, los vencimientos ante la CONDUSEF y la lectura de nuestro equipo, en tu WhatsApp o tu correo.</p>
+        <div class="ef-acciones"><a class="btn btn-ghost" href="https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimiento-7399972818269982720/" target="_blank" rel="noopener">Lee las ediciones en LinkedIn</a></div>
+      </section>
+      <aside class="ef-vence" id="vencimientos" aria-labelledby="ef-t-vence" data-vence>
+        <h2 id="ef-t-vence">Tus fechas ante la CONDUSEF</h2>
+        <p data-vence-resumen>Consulta qué te toca validar o presentar este mes, según tu sector.</p>
+        <div class="ef-calendario" data-vence-mes aria-hidden="true"></div>
+        <ol class="ef-fechas" data-vence-fechas></ol>
+        <p class="ef-fundamento">Conforme a la Disposición en Materia de Registros ante la CONDUSEF (DOF 14-oct-2022). Confirma lo que aplica a tu institución.</p>
+        <a href="https://agenda.cumplifix.com/?utm_source=cumplifix.com&amp;utm_medium=web&amp;utm_campaign=efemerides">Ver el año completo en la agenda</a>
+      </aside>
+    </div>
+    <script type="application/json" id="ef-agenda-datos">{"obligaciones":[{"r":"REUS","o":"Reporte de no Consentimiento","p":"2da quincena de noviembre de 2026","i":"2026-12-01","c":"2026-12-01","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REDECO","o":"Informe de quejas por gestión de cobranza","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","eacp","uniones","ifc"]},{"r":"REDECO","o":"Registro y actualización de despachos de cobranza","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","eacp","uniones","ifc"]},{"r":"REUS","o":"Aviso de publicidad dirigida","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REUS","o":"Información de la publicidad realizada","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REUNE","o":"Validación de la información de la UNE","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"SIPRES","o":"Validación de información corporativa y datos generales","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"SIPRES","o":"Reporte de calidad de datos (SOFOM)","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["sofom_enr"]},{"r":"IFIT","o":"Validación de fichas técnicas de productos y servicios","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"IFIT","o":"Programas de Educación Financiera","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"RECO","o":"Registro de cartera de crédito","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["sofom_enr","eacp","uniones"]},{"r":"RESBA","o":"Actualización de primas de seguros básicos estandarizados","p":"Mes de noviembre de 2026","i":"2026-12-01","c":"2026-12-07","s":["seguros"]},{"r":"REUS","o":"Reporte de no Consentimiento","p":"1era quincena de diciembre de 2026","i":"2026-12-16","c":"2026-12-16","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REUS","o":"Reporte de no Consentimiento","p":"2da quincena de diciembre de 2026","i":"2027-01-04","c":"2027-01-04","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REDECO","o":"Informe de quejas por gestión de cobranza","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","eacp","uniones","ifc"]},{"r":"REDECO","o":"Registro y actualización de despachos de cobranza","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","eacp","uniones","ifc"]},{"r":"REUS","o":"Aviso de publicidad dirigida","p":"Mes de enero de 2027","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REUS","o":"Información de la publicidad realizada","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REUNE","o":"Validación de la información de la UNE","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"SIPRES","o":"Validación de información corporativa y datos generales","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"SIPRES","o":"Reporte de calidad de datos (SOFOM)","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["sofom_enr"]},{"r":"IFIT","o":"Validación de fichas técnicas de productos y servicios","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"IFIT","o":"Programas de Educación Financiera","p":"Mes de enero de 2027","i":"2027-01-04","c":"2027-01-08","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"RECO","o":"Registro de cartera de crédito","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["sofom_enr","eacp","uniones"]},{"r":"RESBA","o":"Actualización de primas de seguros básicos estandarizados","p":"Mes de diciembre de 2026","i":"2027-01-04","c":"2027-01-08","s":["seguros"]},{"r":"REUS","o":"Reporte de no Consentimiento","p":"1era quincena de enero de 2027","i":"2027-01-18","c":"2027-01-18","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]},{"r":"REUNE","o":"Informe trimestral de consultas, aclaraciones y reclamaciones","p":"Meses de octubre, noviembre y diciembre de 2026","i":"2027-01-04","c":"2027-01-15","s":["banca","sofom_enr","sofom_er","seguros","eacp","uniones","ifpe","ifc","bolsa"]}],"inhabiles":["2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"]}</script>
+    <section class="ef-suscribe" id="suscribete" aria-labelledby="ef-t-sus">
+      <div>
+        <h2 id="ef-t-sus">Recíbelas cada mañana, gratis.</h2>
+        <p>Únete a la Red CUMPLIFIX, S.C., con más de 1,000 profesionales del cumplimiento financiero en México.</p>
         <div class="sp-ctas">
-          <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLScCgcjU_SuPwckUzqtYeDw71TXQvBY4b-7y8-2gVvBJ-ZXTwQ/viewform?usp=pp_url&amp;entry.552876612=Efem%C3%A9rides%20del%20Cumplimiento" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX</a>
-          <a class="btn btn-ghost-dark" href="https://wa.me/525571462367?text=Hola%2C%20quiero%20recibir%20las%20Efem%C3%A9rides%20del%20Cumplimiento." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLScCgcjU_SuPwckUzqtYeDw71TXQvBY4b-7y8-2gVvBJ-ZXTwQ/viewform?usp=pp_url&amp;entry.552876612=Efem%C3%A9rides%20del%20Cumplimiento" target="_blank" rel="noopener" data-alta>Únete a la Red</a>
           <a class="btn btn-ghost-dark" href="https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimiento-7399972818269982720/" target="_blank" rel="noopener">Suscríbete en LinkedIn</a>
         </div>
+        <p class="ef-letra">El registro se abre en Google Forms y toma menos de 2 minutos. Tus datos se tratan conforme al <a href="/aviso-de-privacidad.html">Aviso de Privacidad</a> y puedes pedir tu baja cuando quieras en <a href="mailto:info@cumplifix.com?subject=Baja%20de%20las%20Efem%C3%A9rides">info@cumplifix.com</a>.</p>
+      </div>
+      <ul>
+        <li><b>Efemérides del Cumplimiento</b>Lo más relevante del DOF, la CONDUSEF, la CNBV y el sector, en tu WhatsApp o tu correo.</li>
+        <li><b>Alertas regulatorias</b>Suplantaciones de identidad, cambios a disposiciones y plazos.</li>
+        <li><b>Jueves CUMPLIFIX, S.C.</b>Charlas para oficiales y encargados de cumplimiento con nuestro equipo.</li>
+      </ul>
+    </section>
+    <section class="ef-como" aria-labelledby="ef-t-como">
+      <h2 id="ef-t-como">Una persona del equipo elige cada nota</h2>
+      <div>
+        <p>Revisamos el Diario Oficial, los comunicados de la CONDUSEF y los principales medios financieros del país. Dejamos fuera la nota roja, la política y lo que no toca al sistema financiero.</p>
+        <p>Cada título lleva a la publicación original, para que la leas completa en su fuente.</p>
       </div>
     </section>
   </main>
@@ -124,5 +122,9 @@
       <p class="foot-legal">© 2026 CUMPLIFIX, S.C. · Firma de consultoría en cumplimiento normativo. No desarrolla software ni presta servicios de tecnología. CUMPLIFIX, S.C. no forma parte ni actúa en nombre de la CONDUSEF, la CNBV, el Banco de México ni otra autoridad.</p>
     </div>
   </footer>
+  <div class="ef-movil" data-movil>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScCgcjU_SuPwckUzqtYeDw71TXQvBY4b-7y8-2gVvBJ-ZXTwQ/viewform?usp=pp_url&amp;entry.552876612=Efem%C3%A9rides%20del%20Cumplimiento" target="_blank" rel="noopener" data-alta>Recíbelas gratis</a>
+    <a class="btn ef-movil-wa" href="https://wa.me/?text=Efem%C3%A9rides%20del%20Cumplimiento%2C%20de%20CUMPLIFIX%2C%20S.C.%3A%20https%3A//cumplifix.com/efemerides/" target="_blank" rel="noopener" data-wa-sector>Compartir</a>
+  </div>
 </body>
 </html>
