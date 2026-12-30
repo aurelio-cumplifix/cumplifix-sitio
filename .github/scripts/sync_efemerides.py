@@ -291,6 +291,19 @@ def fila_agenda(i):
     return f'<li><span class="ef-cuando">{e(i.get("cuando"))}</span><b>{e(i.get("titulo"))}</b>{detalle}</li>'
 
 
+def nombre_indicador(k, nombre, ind):
+    """El dólar de Banxico es el FIX; lleva su fecha si es de otro día que los demás indicadores."""
+    if k != "dolar" or ind.get("fuente") != "Banxico":
+        return nombre
+    return "Dólar FIX" + (f" ({str(ind['fecha_dolar'])[:5]})" if ind.get("fecha_dolar") else "")
+
+
+def fuente_indicadores(ind):
+    if ind.get("fuente") == "Banxico":
+        return '<a href="https://www.banxico.org.mx/">Banco de México</a>'
+    return '<a href="https://dof.gob.mx/">Diario Oficial de la Federación</a>'
+
+
 def edicion_html(ed, anterior, siguiente):
     f = ed["fecha"]
     partes = []
@@ -359,14 +372,14 @@ def edicion_html(ed, anterior, siguiente):
     </section>""")
 
     ind = ed.get("indicadores") or {}
-    celdas = "".join(f'<div><dt>{e(nombre)}</dt><dd>{e((pre if not str(ind[k]).startswith(pre) else "") + str(ind[k]))}</dd></div>'
+    celdas = "".join(f'<div><dt>{e(nombre_indicador(k, nombre, ind))}</dt><dd>{e((pre if not str(ind[k]).startswith(pre) else "") + str(ind[k]))}</dd></div>'
                      for k, nombre, pre in INDICADORES if str(ind.get(k) or "").strip())
     if celdas:
         partes.append(f"""    <section class="sp-sec sp-alt ef-sec" aria-labelledby="ef-ind">
       <div class="sp-wrap sp-narrow">
         <h2 id="ef-ind" class="sp-h2">Indicadores financieros</h2>
         <dl class="ef-indicadores">{celdas}</dl>
-        <p class="sp-note">Fuente: <a href="https://dof.gob.mx/">Diario Oficial de la Federación</a>{", " + e(ind.get("fecha")) if ind.get("fecha") else ""}.</p>
+        <p class="sp-note">Fuente: {fuente_indicadores(ind)}{", " + e(ind.get("fecha")) if ind.get("fecha") else ""}.</p>
       </div>
     </section>""")
 
@@ -463,7 +476,7 @@ def indice_html(ediciones, agenda=None):
     img = miniatura(f) if ultima else ""
     agenda = dato_agenda(agenda)
     ind = (ultima or {}).get("indicadores") or {}
-    celdas = "".join(f'<div><dt>{e(nombre)}</dt><dd>{e((pre if not str(ind[k]).startswith(pre) else "") + str(ind[k]))}</dd></div>'
+    celdas = "".join(f'<div><dt>{e(nombre_indicador(k, nombre, ind))}</dt><dd>{e((pre if not str(ind[k]).startswith(pre) else "") + str(ind[k]))}</dd></div>'
                      for k, nombre, pre in INDICADORES if str(ind.get(k) or "").strip())
     botones = "".join(f'<button type="button" data-sector="{i}" data-red="{e(red)}" aria-pressed="{"false" if i else "true"}">{e(nombre)}</button>'
                       for i, nombre, red in [("", "Todos", "")] + SECTORES)
