@@ -31,7 +31,7 @@ SERVICIOS = [
         ("Checkup CUMPLIFIX, S.C.", "/servicios/checkup/", "Tus obligaciones de los últimos cinco años"),
         ("Checkup CAT", "/servicios/checkup-cat/", "CAT de contrato y de publicidad"),
         ("SIMULAFIX", "/servicios/simulafix/", "Simulacro de una visita de supervisión"),
-        ("EVALUAFIX", "/#svc-evaluafix", "Contratos, carátulas, comisiones y publicidad"),
+        ("EVALUAFIX", "/servicios/evaluafix/", "Contratos, carátulas, comisiones y publicidad"),
         ("Auditorías y Compliance Docs", "/#svc-docs", "Sitio web, políticas y manuales"),
     ]),
     ("Responder, formar e iniciar", [
@@ -183,6 +183,7 @@ PAGINAS = {
     "recursos/multas-condusef/index.html": "/recursos/multas-condusef/", "autodiagnostico/index.html": "/autodiagnostico/",
     "servicios/checkup/index.html": "/servicios/checkup/", "servicios/checkup-cat/index.html": "/servicios/checkup-cat/",
     "servicios/cumplifix-360/index.html": "/servicios/cumplifix-360/", "servicios/simulafix/index.html": "/servicios/simulafix/",
+    "servicios/evaluafix/index.html": "/servicios/evaluafix/",
 }
 
 

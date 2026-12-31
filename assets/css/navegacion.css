@@ -72,3 +72,5 @@
   .nav-links { gap: 18px; }
   .nav-links > a[href$="#equipo"], .nav-links > a[href="/academia/"], .nav .theme-btn { display: none; }
 }
+.chips li a { color: inherit; text-decoration: none; }
+.chips li a:hover { text-decoration: underline; }

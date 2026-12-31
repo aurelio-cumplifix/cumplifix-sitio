@@ -1,0 +1,41 @@
+/* CUMPLIFIX, S.C. — página de EVALUAFIX */
+.ev { margin-top: 40px; }
+.ev-casos { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.ev-caso h3 { font: 800 1.375rem/1.25 var(--display); letter-spacing: -.015em; }
+.ev-docs { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ev-docs > li { background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+.ev-docs > li:not(:has(button)), .ev-docs button { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 18px; min-height: 124px; }
+.ev-docs button { width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .2s ease-out; }
+.ev-docs b { font-weight: 600; font-size: .9375rem; line-height: 1.3; color: var(--ink-2); }
+.ev-docs span { font: 800 1.5rem/1.1 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.ev-docs button:hover { transform: translateY(-2px); }
+.ev-docs button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.ev-docs button[disabled] { cursor: default; transform: none; }
+.ev-docs li.es-no { opacity: .6; }
+.ev-docs li.es-esta, .ev:not(.ev-vivo) li[data-mal] { background: #1C46DC; color: #fff; box-shadow: none; opacity: 1; }
+.ev-docs li.es-esta b, .ev:not(.ev-vivo) li[data-mal] b { color: #fff; }
+.ev-resp { margin-top: 18px; max-width: 68ch; }
+.ev-resp p { color: var(--ink-2); }
+.ev-resp p b { color: var(--fg); }
+.ev-vivo .ev-caso[hidden], .ev-vivo .ev-resp[hidden] { display: none; }
+.ev-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; min-height: 48px; }
+.ev-barra p { font-size: .9375rem; color: var(--ink-2); }
+.ev-lista { margin: 36px 0 0; }
+.ev-lista > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.ev-lista > div:last-child { border-bottom: 1px solid var(--line); }
+.ev-lista dt { font: 800 clamp(1.15rem, 2vw, 1.5rem)/1.2 var(--display); letter-spacing: -.02em; }
+.ev-lista dd { margin: 0; color: var(--ink-2); max-width: 58ch; }
+.ev-lista a { color: var(--accent-text); }
+.ev-riesgos > div { grid-template-columns: 190px 1fr; }
+.ev-riesgos dt { font-variant-numeric: lining-nums; }
+.ev-cuando { margin: 28px 0 0; padding: 0; list-style: none; }
+.ev-cuando li { padding: 16px 0; border-top: 1px solid var(--line); font-size: 1.125rem; }
+.ev-cuando li:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .ev-docs { grid-template-columns: 1fr; gap: 8px; }
+  .ev-docs > li:not(:has(button)), .ev-docs button { flex-direction: row; align-items: center; gap: 16px; min-height: 56px; padding: 14px 18px; }
+  .ev-docs span { font-size: 1.1875rem; white-space: nowrap; }
+  .ev-lista > div { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 600px) { .ev-riesgos > div { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ev-docs button { transition: none; } .ev-docs button:hover { transform: none; } }

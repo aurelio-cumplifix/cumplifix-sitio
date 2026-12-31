@@ -16,7 +16,7 @@
   var RECO = ["sofom_enr", "eacp", "uniones"]; // art. 3, fr. V; el resto de los ámbitos sigue el art. 3 y la agenda regulatoria
   var S = {
     s360: ["CUMPLIFIX, S.C. 360", "/servicios/cumplifix-360/"], checkup: ["Checkup CUMPLIFIX, S.C.", "/servicios/checkup/"],
-    cat: ["Checkup CAT", "/servicios/checkup-cat/"], simula: ["SIMULAFIX", "/servicios/simulafix/"], evalua: ["EVALUAFIX", "/#svc-evaluafix"],
+    cat: ["Checkup CAT", "/servicios/checkup-cat/"], simula: ["SIMULAFIX", "/servicios/simulafix/"], evalua: ["EVALUAFIX", "/servicios/evaluafix/"],
     docs: ["Compliance Docs", "/#svc-docs"], lex: ["CumpliLex", "/#svc-cumplilex"], une: ["Master UNE", "/#svc-master-une"], pui: ["Asesoría para la PUI", "/#pui"]
   };
   /* id · peso · pregunta · fundamento · hallazgo · acción · servicio · sec (sectores) · na (admite «No aplica») · inv (el «Sí» es la alerta) */
