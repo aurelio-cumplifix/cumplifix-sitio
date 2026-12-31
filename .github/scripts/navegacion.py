@@ -24,7 +24,7 @@ FACEBOOK = "https://www.facebook.com/524631634059173"
 SERVICIOS = [
     ("Cumplir cada mes", [
         ("CUMPLIFIX, S.C. 360", "/servicios/cumplifix-360/", "Validación mensual, notificaciones y evidencia"),
-        ("PLD/FT", "/#svc-pld", "Manual, auditoría, capacitación y certificación"),
+        ("PLD/FT", "/servicios/pld-ft/", "Alertas, reportes, Manual y actividades vulnerables"),
         ("Trámites en el MAE de Banxico", "/#svc-mae", "Registro de representantes y requerimientos"),
     ]),
     ("Revisar antes que la autoridad", [
@@ -183,7 +183,7 @@ PAGINAS = {
     "recursos/multas-condusef/index.html": "/recursos/multas-condusef/", "autodiagnostico/index.html": "/autodiagnostico/",
     "servicios/checkup/index.html": "/servicios/checkup/", "servicios/checkup-cat/index.html": "/servicios/checkup-cat/",
     "servicios/cumplifix-360/index.html": "/servicios/cumplifix-360/", "servicios/simulafix/index.html": "/servicios/simulafix/",
-    "servicios/evaluafix/index.html": "/servicios/evaluafix/",
+    "servicios/evaluafix/index.html": "/servicios/evaluafix/", "servicios/pld-ft/index.html": "/servicios/pld-ft/",
 }
 
 

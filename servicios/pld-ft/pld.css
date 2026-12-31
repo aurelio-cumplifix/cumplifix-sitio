@@ -1,0 +1,34 @@
+/* CUMPLIFIX, S.C. — página de PLD/FT. Las listas y rangos usan los estilos de evaluafix.css. */
+.pl { margin-top: 40px; }
+.pl-casos { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.pl-caso h3 { font: 800 clamp(1.375rem, 2.6vw, 1.875rem)/1.2 var(--display); letter-spacing: -.02em; max-width: 24ch; }
+.pl-plazos { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 2fr 3fr 4fr 5fr; gap: 8px; }
+.pl-plazos > li { background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line); font: 800 1.1875rem/1.2 var(--display); letter-spacing: -.015em; font-variant-numeric: lining-nums; }
+.pl-plazos > li:not(:has(button)), .pl-plazos button { display: flex; align-items: flex-end; padding: 18px; min-height: 104px; }
+.pl-plazos button { width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: transform .2s ease-out; }
+.pl-plazos button:hover { transform: translateY(-2px); }
+.pl-plazos button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.pl-plazos button[disabled] { cursor: default; transform: none; }
+.pl-plazos li.es-no { opacity: .6; }
+.pl-plazos li.es-esta, .pl:not(.pl-vivo) li[data-bien] { background: #1C46DC; color: #fff; box-shadow: none; opacity: 1; }
+.pl-resp { margin-top: 18px; max-width: 68ch; }
+.pl-resp p { color: var(--ink-2); }
+.pl-resp p b { color: var(--fg); }
+.pl-vivo .pl-caso[hidden], .pl-vivo .pl-resp[hidden] { display: none; }
+.pl-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; min-height: 48px; }
+.pl-barra p { font-size: .9375rem; color: var(--ink-2); }
+.pl-cal { list-style: none; margin: 40px 0 0; padding: 0; }
+.pl-cal > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.pl-cal > li:last-child { border-bottom: 1px solid var(--line); }
+.pl-fecha { font: 800 clamp(1.5rem, 3.4vw, 2.5rem)/1.05 var(--display); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.pl-cal h3 { font: 800 1.25rem/1.25 var(--display); letter-spacing: -.015em; }
+.pl-cal div > p:not(.sp-fr) { margin-top: 6px; color: var(--ink-2); max-width: 58ch; }
+.pl-sub { margin-top: 40px; font: 800 1.25rem/1.25 var(--display); letter-spacing: -.015em; }
+.pl-sub + .sp-dl { margin-top: 16px; }
+.sp-lead > b { color: var(--fg); }
+@media (max-width: 860px) {
+  .pl-plazos { grid-template-columns: 1fr; }
+  .pl-plazos > li:not(:has(button)), .pl-plazos button { align-items: center; min-height: 56px; padding: 14px 18px; }
+}
+@media (max-width: 600px) { .pl-cal > li { grid-template-columns: 1fr; gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .pl-plazos button { transition: none; } .pl-plazos button:hover { transform: none; } }
