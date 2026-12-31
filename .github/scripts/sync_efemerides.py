@@ -18,6 +18,8 @@ import sys
 import urllib.parse
 import urllib.request
 
+import navegacion  # menú y pie de todo el sitio: una sola fuente
+
 ORIGEN = os.environ.get("EFEMERIDES_ORIGEN", "https://app.cumplifix.com")
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITIO = "https://cumplifix.com"
@@ -131,7 +133,7 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json, clase="", 
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com {navegacion.CLICS}; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(titulo)}</title>
@@ -158,20 +160,14 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json, clase="", 
   <link rel="stylesheet" href="/assets/css/main.css?v=20261016c">
   <link rel="stylesheet" href="/assets/css/efemerides.css?v={VERSION_CSS}">
   <script src="/assets/js/efemerides.js?v={VERSION_JS}" defer></script>
-</head>
+{navegacion.cabeza()}</head>
 <body class="svc-page ef-page{clase}">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="nav is-scrolled">
     <div class="nav-inner">
       <a class="brand" href="/" aria-label="CUMPLIFIX, S.C., inicio"><img src="/assets/img/logo-128.png" alt="" width="32" height="32"><span>CUMPLIFIX, S.C.</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú" data-menu><span></span></button>
-      <nav class="nav-links" id="nav-links" aria-label="Principal">
-        <a href="/#servicios">Servicios</a>
-        <a href="/efemerides/">Efemérides</a>
-        <a href="/#eventos">Eventos</a>
-        <a href="/#equipo">Nosotros</a>
-        <a href="/#preguntas">Preguntas</a>
-      </nav>
+      {navegacion.menu("/efemerides/")}
       <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar a modo oscuro"><span aria-hidden="true"></span></button>
       <a class="btn btn-sm" href="/#contacto">Agenda 20 min</a>
     </div>
@@ -187,12 +183,7 @@ def pagina(titulo, descripcion, canonica, og_imagen, cuerpo, ld_json, clase="", 
         <img src="/assets/img/logo-128.png" alt="" width="40" height="40">
         <div><b>CUMPLIFIX, S.C.</b><span>Cumple tus metas, nosotros tu cumplimiento</span></div>
       </div>
-      <ul class="foot-links">
-        <li><a href="/">Inicio</a></li>
-        <li><a href="mailto:info@cumplifix.com">info@cumplifix.com</a></li>
-        <li><a href="tel:+525571462367">55 7146 2367</a></li>
-        <li><a href="/aviso-de-privacidad.html">Aviso de Privacidad</a></li>
-      </ul>
+      {navegacion.pie()}
       <p class="foot-legal">© 2026 CUMPLIFIX, S.C. · Firma de consultoría en cumplimiento normativo. No desarrolla software ni presta servicios de tecnología. CUMPLIFIX, S.C. no forma parte ni actúa en nombre de la CONDUSEF, la CNBV, el Banco de México ni otra autoridad.</p>
     </div>
   </footer>{fin}
@@ -413,7 +404,9 @@ def edicion_html(ed, anterior, siguiente):
     partes.append(cierre_red())
     titulo = f"Efemérides del Cumplimiento · {fecha_larga(f)}"
     primeros = "; ".join(n.get("titulo", "") for n in ed.get("notas", [])[:3])
-    descripcion = (f"Lo más importante del sistema financiero el {fecha_larga(f)}: {primeros}")[:300]
+    descripcion = f"Lo más importante del sistema financiero el {fecha_larga(f)}: {primeros}"
+    if len(descripcion) > 158:  # Google corta alrededor de ahí: mejor cortar en palabra completa
+        descripcion = descripcion[:157].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
     canonica = f"{SITIO}/efemerides/{f}/"
     og = f"{SITIO}{img}" if img else f"{SITIO}/assets/img/og-cumplifix.jpg"
     ld = {"@context": "https://schema.org", "@graph": [
@@ -628,6 +621,32 @@ def actualizar_sitemap(ediciones):
     return escribir("sitemap.xml", texto)
 
 
+def ultima_json(ediciones):
+    """Lo más importante de la edición más reciente: la portada de cumplifix.com lo muestra en «Lo último»."""
+    if not ediciones:
+        return json.dumps({"fecha": "", "notas": []})
+    ed = ediciones[0]
+    dia = ed.get("notaDia") or {}
+    notas, vistas = [], set()
+    for n in ([dia] if dia.get("titulo") else []) + list(ed.get("notas") or []):
+        url, titulo = liga(n.get("url")), str(n.get("titulo") or "").strip()
+        if not titulo or not url or url in vistas:
+            continue
+        vistas.add(url)
+        notas.append({"titulo": titulo, "medio": str(n.get("medio") or ""), "url": url})
+    # Un medio distinto a la vez (el DOF suele ocupar las primeras seis); la nota del día siempre va primero
+    primera, resto, turnos = notas[:1], {}, []
+    for n in notas[1:]:
+        resto.setdefault(n["medio"], []).append(n)
+    if primera and primera[0]["medio"] in resto:
+        resto[primera[0]["medio"]] = resto.pop(primera[0]["medio"])  # su medio pasa al final de la fila
+    while any(resto.values()):
+        turnos += [lista.pop(0) for lista in resto.values() if lista]
+    notas = primera + turnos
+    return json.dumps({"fecha": ed["fecha"][:10], "pagina": f"/efemerides/{ed['fecha']}/", "notas": notas[:6]},
+                      ensure_ascii=False, indent=1) + "\n"
+
+
 def main():
     try:
         datos = json.loads(bajar(f"{ORIGEN}/publico/efemerides.json"))
@@ -647,6 +666,7 @@ def main():
         siguiente = fechas[i - 1] if i > 0 else None
         cambios += escribir(f"efemerides/{ed['fecha']}/index.html", edicion_html(ed, anterior, siguiente))
     cambios += escribir("efemerides/index.html", indice_html(ediciones, datos.get("agenda")))
+    cambios += escribir("efemerides/ultima.json", ultima_json(ediciones))
     cambios += actualizar_sitemap(ediciones)
     # Ediciones que el equipo quitó del sitio: se borran sus páginas e imágenes
     carpeta = os.path.join(RAIZ, "efemerides")

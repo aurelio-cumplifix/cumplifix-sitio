@@ -116,11 +116,13 @@ if (form) {
       const j = await r.json();
       if (!j.success) throw new Error(j.message);
       clearTimeout(timer);
+      const desde = origenActual;
       form.reset();
       const temaIn = document.getElementById("f-tema");
       if (temaIn) temaIn.value = "Agenda 20 minutos";
       origenActual = "contacto";
       status.classList.add("ok");
+      if (window.cfxClic) window.cfxClic("form-envio", desde);
       status.textContent = "Gracias. Recibimos tu mensaje y te contactaremos para agendar.";
     } catch (err) {
       status.classList.add("err");
@@ -209,7 +211,7 @@ function navApply(darkZones) {
   if (toTop) toTop.classList.toggle("is-on", y > window.innerHeight * 2);
 }
 const CAPITULOS = [["servicios", ["servicios", "pui"]], ["equipo", ["equipo", "como-trabajamos"]], ["recursos", ["recursos", "eventos", "noticias"]], ["academia", ["academia"]], ["contacto", ["contacto"]]];
-const navLinks = [...document.querySelectorAll(".nav-links a[data-chapter]")];
+const navLinks = [...document.querySelectorAll(".nav-links [data-chapter]")];
 const toTop = document.querySelector("[data-totop]");
 
 function init() {
@@ -529,10 +531,24 @@ setInterval(() => proximoCheck.forEach((fn) => fn()), 60000);
     const ref = document.querySelector("[data-news-ref]");
     if (ref) ref.hidden = true;
   };
+  // Sin notas vigentes en la hoja: lo más importante de la última edición de las Efemérides
+  const efemerides = () => getJSON("efemerides/ultima.json").then(({ fecha, pagina, notas = [] }) => {
+    if (!notas.length || !vigente(new Date(mx(fecha).getTime() + DIAS_NOTICIA * 86400000))) { ocultar(); return; }
+    const sub = list.closest("section").querySelector(".sec-sub");
+    if (sub) sub.textContent = `De las Efemérides del Cumplimiento del ${fmtFecha(fecha, { day: "numeric", month: "long", year: "numeric" })}.`;
+    list.innerHTML = notas.slice(0, 6).map((n) => `<li class="news-item">
+      <p class="news-meta">${esc(n.medio)}</p>
+      <h3>${esc(n.titulo)}</h3>
+      ${safeUrl(n.url) ? `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" aria-label="${esc("Leer en " + (n.medio || "la fuente") + ": " + n.titulo)}">Leer la nota</a>` : ""}
+    </li>`).join("");
+    const a = document.createElement("a");
+    a.className = "btn btn-ghost news-more"; a.href = /^\/efemerides\/[\w-]+\/$/.test(pagina) ? pagina : "/efemerides/"; a.textContent = "Ver la edición completa";
+    list.after(a);
+  });
   getJSON("data/noticias.json").then(({ notas = [] }) => {
     const top = notas.filter((n) => n.publicar !== false && !n.pendiente && /^\d{4}-\d{2}-\d{2}$/.test(n.fecha || "") && vigente(parseHasta(n.visibleHasta) || new Date(mx(n.fecha).getTime() + DIAS_NOTICIA * 86400000)))
       .sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 6);
-    if (!top.length) { ocultar(); return; }
+    if (!top.length) return efemerides();
     list.innerHTML = top.map((n, i) => `<li class="news-item${i >= 3 ? " is-extra" : ""}">
       <p class="news-meta">${fmtFecha(n.fecha, { day: "numeric", month: "short", year: "numeric" })} · ${pend(n.fuente)}</p>
       <h3>${pend(n.titulo)}</h3>
