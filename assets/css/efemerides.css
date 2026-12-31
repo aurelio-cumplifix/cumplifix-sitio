@@ -192,6 +192,14 @@
 .ef-suscribe li b { display: block; color: #fff; font-size: 1.1875rem; }
 .ef-suscribe :focus-visible, .ef-vence :focus-visible { outline-color: #fff; }
 
+/* Guías propias: en la portada y al final de cada edición */
+.ef-guias { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 84px); max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter) clamp(64px, 8vw, 112px); scroll-margin-top: calc(var(--nav-h) + 24px); }
+.ef-guias h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+.ef-guias h2 + p { margin-top: 14px; color: var(--ink-2); }
+.ef-guias h3 a { display: inline-block; padding: 4px 0; color: var(--accent-text); }
+.ef-guias li:first-child { border-top: 0; padding-top: 0; }
+.ef-guias .ef-limite { color: var(--fg); font-weight: 600; font-size: .9375rem; }
+
 .ef-como { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 6vw, 96px); padding: clamp(64px, 8vw, 120px) var(--gutter); }
 .ef-como h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.05; letter-spacing: -.03em; }
 .ef-como p { max-width: 38em; }
@@ -199,7 +207,7 @@
 .ef-movil { display: none; }
 
 @media (max-width: 1000px) {
-  .ef-edicion, .ef-suscribe, .ef-como { grid-template-columns: minmax(0, 1fr); }
+  .ef-edicion, .ef-suscribe, .ef-como, .ef-guias { grid-template-columns: minmax(0, 1fr); }
   .ef-vence { position: static; width: 100%; max-width: 560px; }
 }
 @media (max-width: 700px) {

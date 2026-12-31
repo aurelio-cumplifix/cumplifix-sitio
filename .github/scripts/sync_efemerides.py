@@ -40,7 +40,7 @@ LINKEDIN = "https://www.linkedin.com/newsletters/efem%C3%A9rides-del-cumplimient
 WHATSAPP = "https://wa.me/525571462367?text=" + urllib.parse.quote("Hola, quiero recibir las Efemérides del Cumplimiento.")
 # Liga del canal de WhatsApp (https://whatsapp.com/channel/…); vacía, el botón del canal no aparece
 CANAL_WHATSAPP = os.environ.get("EFEMERIDES_CANAL_WA", "")
-VERSION_CSS = "20261230a"
+VERSION_CSS = "20261231a"
 VERSION_JS = "20261230a"
 # Sectores de la agenda regulatoria. El tercer dato es la opción de «Tipo de Institución» del formulario de la
 # Red (entry.1454990650), que llega marcada; SOFIPO y SOCAP son opciones distintas, así que ahí no se marca nada
@@ -49,6 +49,21 @@ SECTORES = [("banca", "Banca", "Banco"), ("sofom_enr", "SOFOM E.N.R.", "SOFOM EN
             ("ifpe", "IFPE", "IFPE"), ("ifc", "IFC", "IFC"), ("bolsa", "Casas de Bolsa", "Casa de Bolsa")]
 IDS_SECTOR = {s[0] for s in SECTORES}
 DIAS_POR_SECTOR = 14  # al elegir sector se suman sus notas de las ediciones de las últimas dos semanas
+
+# Guías propias que salen en la portada y en cada edición: (id para el conteo de clics, nombre, dirección, para qué
+# sirve, etiqueta, último día en que se muestra). La que tiene fecha límite deja de salir sola al pasar ese día.
+GUIAS = [
+    ("mae", "Guía del MAE de Banxico", "/recursos/mae-banxico/",
+     "Alta paso a paso, a quién nombrar y las fechas de la Circular 16/2026.", "Fecha límite, según nuestro cómputo: 13 de abril de 2027", "2027-04-13"),
+    ("inhabiles", "Días inhábiles de la CONDUSEF 2027", "/recursos/dias-inhabiles-condusef/",
+     "Calendario por mes y consulta por fecha para contar tus plazos.", "", "2027-12-31"),
+    ("autodiagnostico", "Autodiagnóstico de cumplimiento", "/autodiagnostico/",
+     "Predictamen orientativo por área, con fundamento y plan de 30 días.", "", ""),
+    ("multas", "Guía de multas de la CONDUSEF", "/recursos/multas-condusef/",
+     "Rangos en UMA por conducta y calculadora en pesos.", "", ""),
+    ("pui", "Guía de la PUI", "https://pui.cumplifix.com/?utm_source=cumplifix.com&utm_medium=efemerides",
+     "Simulador de un reporte de búsqueda y checklist de 28 puntos.", "", ""),
+]
 
 e = lambda t: html.escape(str(t or ""), quote=True)  # noqa: E731
 
@@ -251,6 +266,22 @@ def banda_red(titulo="¿Te compartieron las Efemérides?"):
     </section>"""
 
 
+def guias_html():
+    import datetime
+    hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).date().isoformat()  # Ciudad de México
+    filas = "".join(
+        f'<li data-origen="guia-{i}"><h3><a href="{e(u)}" data-clic="guia">{e(n)}</a></h3><p>{e(d)}</p>'
+        f'{f"<p class=\'ef-limite\'>{e(aviso)}</p>" if aviso else ""}</li>'
+        for i, n, u, d, aviso, hasta in GUIAS if not hasta or hoy <= hasta)
+    return f"""    <section class="ef-guias" id="guias" aria-labelledby="ef-t-guias">
+      <div>
+        <h2 id="ef-t-guias">Guías para cumplir a tiempo</h2>
+        <p>Gratis, con su fundamento y sin dejar tus datos.</p>
+      </div>
+      <ul class="ef-lista">{filas}</ul>
+    </section>"""
+
+
 # ---------------------------------------------------------------- piezas de una edición
 
 def nota_html(n, i=0, pagina_url=""):
@@ -387,6 +418,7 @@ def edicion_html(ed, anterior, siguiente):
       </div>
     </section>""")
 
+    partes.append(guias_html())
     partes.append(banda_red())
     nav = []
     if anterior:
@@ -522,6 +554,7 @@ def indice_html(ediciones, agenda=None):
     if agenda:
         partes.append('    <script type="application/json" id="ef-agenda-datos">'
                       + json.dumps(agenda, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>")
+    partes.append(guias_html())
     partes.append(f"""    <section class="ef-suscribe" id="suscribete" aria-labelledby="ef-t-sus">
       <div>
         <h2 id="ef-t-sus">Recíbelas cada mañana, gratis.</h2>
