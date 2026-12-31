@@ -48,6 +48,7 @@ RECURSOS = [
     ]),
     ("Consulta", [
         ("Agenda regulatoria 2027", AGENDA, "Qué vence este mes y cuántos días quedan"),
+        ("Días inhábiles CONDUSEF 2027", "/recursos/dias-inhabiles-condusef/", "Calendario oficial y cómo contar tus plazos"),
         ("Efemérides del Cumplimiento", "/efemerides/", "Lo más importante del día, por sector"),
         ("Guía de la PUI", PUI, "Simulador, plazos y checklist"),
     ]),
@@ -180,6 +181,7 @@ def mapa_html(base):
 
 PAGINAS = {
     "index.html": "/", "aviso-de-privacidad.html": "/aviso-de-privacidad.html", "academia/index.html": "/academia/",
+    "recursos/dias-inhabiles-condusef/index.html": "/recursos/dias-inhabiles-condusef/",
     "recursos/multas-condusef/index.html": "/recursos/multas-condusef/", "autodiagnostico/index.html": "/autodiagnostico/",
     "servicios/checkup/index.html": "/servicios/checkup/", "servicios/checkup-cat/index.html": "/servicios/checkup-cat/",
     "servicios/cumplifix-360/index.html": "/servicios/cumplifix-360/", "servicios/simulafix/index.html": "/servicios/simulafix/",
